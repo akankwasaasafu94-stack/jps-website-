@@ -1,199 +1,103 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JPS - Job Problem Solution</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPS - JOB PROBLEM SOLUTION</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f6fc;color:#172b4d}
-header{background:#073b78;color:white;text-align:center;padding:25px 12px}
-header h1{margin:0;font-size:27px}
-header p{margin:9px 0}
-nav{display:flex;flex-wrap:wrap;justify-content:center;background:#052c5b}
-nav button{background:transparent;color:white;border:0;padding:14px;cursor:pointer}
-main{max-width:750px;margin:20px auto;padding:12px}
-.card{background:white;padding:20px;margin-bottom:18px;border-radius:12px;box-shadow:0 2px 9px #ccd5e2}
-h2{color:#0752a0}
-input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #bdc9d8;border-radius:6px;font-size:16px}
-.action{background:#0873ce;color:white;border:0;border-radius:7px;padding:12px 20px;font-size:16px;cursor:pointer}
-.job{border:1px solid #d7e1ef;padding:14px;border-radius:8px;margin:12px 0}
-.small{color:#62748a;font-size:13px}
-section{display:none}
-section.active{display:block}
-footer{text-align:center;padding:22px;background:#073b78;color:white}
+body{font-family:Arial;margin:0;background:#f2f2f2}
+.header{background:#0b5ed7;color:white;padding:20px;text-align:center}
+.header h1{margin:2px}
+.nav{display:flex;background:white;position:sticky;top:0;overflow-x:auto}
+.nav button{flex:1;padding:12px;border:none;background:white;font-weight:bold;white-space:nowrap}
+.nav button.active{background:#0b5ed7;color:white}
+.card{background:white;margin:12px;padding:15px;border-radius:10px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button.big{width:100%;padding:14px;background:#0b5ed7;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold}
+button.green{background:#25D366}
+.job{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}
+.job b{color:#0b5ed7}
+.success{background:#d4edda;padding:12px;border-radius:8px;text-align:center}
+.hide{display:none}
+.footer{text-align:center;padding:15px;color:#777;font-size:13px}
 </style>
 </head>
 <body>
-
-<header>
+<div class="header">
 <h1>JPS</h1>
-<h2 style="color:white;margin:8px">JOB PROBLEM SOLUTION</h2>
-<p>Connecting Workers to Employers</p>
-<p>Helping Job Seekers Find Jobs</p>
-</header>
-
-<nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('seekers')">Job Seekers</button>
-<button onclick="show('employers')">Employers</button>
-<button onclick="show('jobs')">Find Jobs</button>
-<button onclick="show('contact')">Contact</button>
-</nav>
-
-<main>
-<section id="home" class="active">
-<div class="card">
-<h2>Welcome to JPS!</h2>
-<p>JOB PROBLEM SOLUTION connects people looking for work with employers looking for workers.</p>
-<p><b>Our starting area:</b> Kakumiro District, Uganda.</p>
-<button class="action" onclick="show('seekers')">Register as Job Seeker</button>
-<button class="action" onclick="show('employers')">Register as Employer</button>
+<h2>JOB PROBLEM SOLUTION</h2>
+<p>Job Seekers Meet Employers. No More Job Problems.</p>
+<p>📍 Kampala, Uganda | 📞 0788 855 081</p>
 </div>
-<div class="card">
-<h2>Our Services</h2>
-<p>✓ Job seeker registration</p>
-<p>✓ Employer registration</p>
-<p>✓ Job vacancy announcements</p>
-<p>✓ Connecting workers to employers</p>
-</div>
-</section>
 
-<section id="seekers">
-<div class="card">
-<h2>Job Seeker Registration</h2>
-<form onsubmit="register(event,'Job Seeker')">
-<label>Full Name</label>
-<input name="name" required placeholder="Your full name">
-<label>Phone Number</label>
-<input name="phone" required type="tel" placeholder="07XXXXXXXX">
-<label>District</label>
-<input name="district" required value="Kakumiro">
-<label>Job You Are Looking For</label>
-<input name="job" required placeholder="e.g. Driver, Teacher, Farm Worker">
-<label>Skills or Experience</label>
-<textarea name="skills" placeholder="Describe your skills"></textarea>
-<button class="action">Submit Registration</button>
-</form>
+<div class="nav">
+<button onclick="show('seeker',this)" class="active">Job Seeker</button>
+<button onclick="show('employer',this)">Employer</button>
+<button onclick="show('post',this)">Post a Job</button>
+<button onclick="show('find',this)">Find a Job</button>
+<button onclick="show('contact',this)">Contact JPS</button>
 </div>
-</section>
 
-<section id="employers">
-<div class="card">
-<h2>Employer Registration</h2>
-<form onsubmit="register(event,'Employer')">
-<label>Business or Employer Name</label>
-<input name="name" required>
-<label>Contact Person</label>
-<input name="person" required>
-<label>Phone Number</label>
-<input name="phone" required type="tel">
-<label>District</label>
-<input name="district" required value="Kakumiro">
-<label>Type of Business</label>
-<input name="business" required placeholder="e.g. Shop, Farm, School">
-<button class="action">Register as Employer</button>
-</form>
+<div id="seeker" class="card">
+<h2>1. Job Seeker Registration</h2>
+<p>Register to get a job. We will call you.</p>
+<input id="s_name" placeholder="Full Name *">
+<input id="s_phone" placeholder="Phone e.g 0788..." type="tel">
+<select id="s_loc"><option value="">Where do you live? *</option><option>Kampala</option><option>Wakiso</option><option>Mukono</option><option>Entebbe</option><option>Jinja</option><option>Mbarara</option><option>Other</option></select>
+<select id="s_skill"><option value="">What work can you do? *</option><option>House Maid / House Boy</option><option>Security Guard</option><option>Driver</option><option>Cleaner</option><option>Waiter / Waitress</option><option>Cook / Chef</option><option>Shop Attendant</option><option>Construction Worker</option><option>Farm Worker</option><option>Office / Computer</option><option>Other</option></select>
+<textarea id="s_exp" placeholder="Your experience..."></textarea>
+<button class="big" onclick="registerSeeker()">REGISTER FOR A JOB →</button>
+<div id="s_msg"></div>
 </div>
-<div class="card">
-<h2>Post a Job Vacancy</h2>
-<form onsubmit="postJob(event)">
-<label>Job Title</label>
-<input name="title" required>
-<label>Employer Name</label>
-<input name="employer" required>
-<label>Location</label>
-<input name="location" required>
-<label>Job Description</label>
-<textarea name="description" required></textarea>
-<label>Contact Phone</label>
-<input name="phone" required>
-<button class="action">Post Job</button>
-</form>
-</div>
-</section>
 
-<section id="jobs">
-<div class="card">
-<h2>Available Jobs</h2>
-<p class="small">Job opportunities posted on this device will appear below.</p>
-<div id="jobList"></div>
+<div id="employer" class="card hide">
+<h2>2. Employer Registration</h2>
+<p>Are you an Employer? Do you need workers? Register here.</p>
+<input id="e_name" placeholder="Your Name / Company Name *">
+<input id="e_phone" placeholder="Phone / WhatsApp *">
+<input id="e_business" placeholder="Type of Business e.g Restaurant, Home, Shop">
+<select id="e_need"><option value="">What worker do you need? *</option><option>House Maid</option><option>Security Guard</option><option>Driver</option><option>Cleaner</option><option>Waiter</option><option>Cook</option><option>Shop Attendant</option><option>Other</option></select>
+<textarea id="e_desc" placeholder="Describe the job, salary, location..."></textarea>
+<button class="big" onclick="registerEmployer()">REGISTER AS EMPLOYER →</button>
+<div id="e_msg"></div>
 </div>
-</section>
 
-<section id="contact">
-<div class="card">
-<h2>Contact JPS</h2>
-<p><b>JOB PROBLEM SOLUTION</b></p>
-<p>Founder and Director: AKANKWASA ASAFU</p>
-<p>Location: Kakumiro District, Uganda</p>
-<p>Email: akankwasaasafu94@gmail.com</p>
-<p>URSB.PRN: 2270009829967</p>
+<div id="post" class="card hide">
+<h2>3. Post a Job</h2>
+<p>Employer, post your job here FREE. Job seekers will see it.</p>
+<input id="p_title" placeholder="Job Title e.g House Maid Needed *">
+<input id="p_pay" placeholder="Salary e.g 400,000/= per month *">
+<input id="p_loc" placeholder="Location e.g Muyenga, Kampala *">
+<input id="p_phone" placeholder="Your Phone for applicants *">
+<textarea id="p_desc" placeholder="Describe the job..."></textarea>
+<button class="big" onclick="postJob()">POST THIS JOB →</button>
+<div id="p_msg"></div>
 </div>
-</section>
-</main>
 
-<footer>
-<p>JPS – JOB PROBLEM SOLUTION</p>
-<p>Connecting Work to Employers</p>
-<p>© 2026 JPS</p>
-</footer>
+<div id="find" class="card hide">
+<h2>4. Find a Job / Apply for Jobs</h2>
+<input id="search" placeholder="Search... e.g Maid, Driver" onkeyup="showJobs()">
+<div id="jobs"></div>
+</div>
+
+<div id="contact" class="card hide">
+<h2>6. Contact JPS</h2>
+<p><b>JPS - JOB PROBLEM SOLUTION</b><br>📍 Kampala, Uganda<br>📞 0788 855 081<br>📧 jpsuganda@gmail.com</p>
+<button class="big green" onclick="whatsapp('Hello JPS! I need help.')">CHAT ON WHATSAPP 💬</button><br><br>
+<button class="big" onclick="whatsapp('Hello JPS! I am a Job Seeker. I want to register.')">I AM A JOB SEEKER</button><br><br>
+<button class="big" onclick="whatsapp('Hello JPS! I am an Employer. I need workers.')">I AM AN EMPLOYER</button>
+</div>
+
+<div class="card">
+<h3>Registered: Job Seekers <span id="c1">0</span> | Employers <span id="c2">0</span> | Jobs <span id="c3">0</span></h3>
+</div>
+<div class="footer">© 2026 JOB PROBLEM SOLUTION - JPS<br>Helping Uganda Get Jobs</div>
 
 <script>
-function show(id){
-document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-if(id==='jobs') displayJobs();
-window.scrollTo(0,0);
-}
-
-function register(event,type){
-event.preventDefault();
-const data=Object.fromEntries(new FormData(event.target).entries());
-const records=JSON.parse(localStorage.getItem('jps_'+type)||'[]');
-records.push(data);
-localStorage.setItem('jps_'+type,JSON.stringify(records));
-alert(type+' details saved on this device. Thank you for registering with JPS!');
-event.target.reset();
-}
-
-function postJob(event){
-event.preventDefault();
-const data=Object.fromEntries(new FormData(event.target).entries());
-const jobs=JSON.parse(localStorage.getItem('jps_jobs')||'[]');
-jobs.push(data);
-localStorage.setItem('jps_jobs',JSON.stringify(jobs));
-alert('Job saved on this device!');
-event.target.reset();
-displayJobs();
-}
-
-function displayJobs(){
-const jobs=JSON.parse(localStorage.getItem('jps_jobs')||'[]');
-const list=document.getElementById('jobList');
-list.innerHTML='';
-if(!jobs.length){
-list.textContent='No job vacancies have been posted yet.';
-return;
-}
-jobs.forEach(j=>{
-const div=document.createElement('div');
-div.className='job';
-const title=document.createElement('h3');
-title.textContent=j.title;
-const employer=document.createElement('p');
-employer.textContent='Employer: '+j.employer;
-const location=document.createElement('p');
-location.textContent='Location: '+j.location;
-const description=document.createElement('p');
-description.textContent=j.description;
-const phone=document.createElement('p');
-phone.textContent='Contact: '+j.phone;
-div.append(title,employer,location,description,phone);
-list.appendChild(div);
-});
-}
-</script>
-</body>
-</html>
+let jobs=JSON.parse(localStorage.getItem('jps_jobs')||'[]');
+if(jobs.length==0){jobs=[
+{title:"House Maid in Muyenga",pay:"400,000/= per month",loc:"Kampala - Muyenga",desc:"Live-in maid. Cooking and cleaning.",phone:"0788855081"},
+{title:"Security Guard in Nakawa",pay:"350,000/= per month",loc:"Kampala - Nakawa",desc:"Night shift. Must have National ID.",phone:"0788855081"},
+{title:"Driver in Kololo",pay:"600,000/= per month",loc:"Kampala - Kololo",desc:"Must have driving permit.",phone:"0788855081"},
+{title:"Waiter in Kisementi",pay:"300,000/= + Tips",loc:"Kampala - Kisementi",desc:"Restaurant waiter.",phone:"0788855081"},
+{title:"Shop Attendant Downtown",pay:"350,000/= per month",loc:"
