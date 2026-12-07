@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JPS - JOB PROBLEM SOLUTION</title>
+<title>JPS - JOB PROBLEM SOLUTION - KAKUMIRO</title>
 <style>
 body{font-family:Arial;margin:0;background:#f2f2f2}
 .header{background:#0b5ed7;color:white;padding:20px;text-align:center}
@@ -18,80 +19,144 @@ button.green{background:#25D366}
 .success{background:#d4edda;padding:12px;border-radius:8px;text-align:center}
 .hide{display:none}
 .footer{text-align:center;padding:15px;color:#777;font-size:13px}
+label{font-weight:bold;font-size:13px}
+.small{font-size:12px;color:#555}
 </style>
 </head>
 <body>
 <div class="header">
 <h1>JPS</h1>
 <h2>JOB PROBLEM SOLUTION</h2>
-<p>Job Seekers Meet Employers. No More Job Problems.</p>
-<p>📍 Kampala, Uganda | 📞 0788 855 081</p>
+<p>KAKUMIRO DISTRICT - Job Seekers Meet Employers</p>
+<p>📍 Kakumiro, Uganda | 📞 0788 855 081</p>
+<p class="small">We verify with NIN + LC1 Chairperson for your safety</p>
 </div>
 <div class="nav">
 <button onclick="showTab('seeker',this)" class="active">Job Seeker</button>
 <button onclick="showTab('employer',this)">Employer</button>
 <button onclick="showTab('post',this)">Post a Job</button>
 <button onclick="showTab('find',this)">Find a Job</button>
-<button onclick="showTab('contact',this)">Contact JPS</button>
+<button onclick="showTab('contact',this)">Contact</button>
 </div>
 
+<!-- JOB SEEKER -->
 <div id="seeker" class="card">
-<h2>1. Job Seeker Registration</h2>
-<p>Register to get a job. We will call you.</p>
-<input id="s_name" placeholder="Full Name *">
-<input id="s_phone" placeholder="Phone e.g 0788..." type="tel">
-<select id="s_loc"><option value="">Where do you live? *</option><option>Kampala</option><option>Wakiso</option><option>Mukono</option><option>Entebbe</option><option>Jinja</option><option>Mbarara</option><option>Other</option></select>
-<select id="s_skill"><option value="">What work can you do? *</option><option>House Maid / House Boy</option><option>Security Guard</option><option>Driver</option><option>Cleaner</option><option>Waiter / Waitress</option><option>Cook / Chef</option><option>Shop Attendant</option><option>Construction Worker</option><option>Farm Worker</option><option>Office / Computer</option><option>Other</option></select>
-<textarea id="s_exp" placeholder="Your experience..."></textarea>
+<h2>1. Job Seeker Registration - Kakumiro</h2>
+<label>Full Name *</label>
+<input id="s_name" placeholder="Full Name as on NIN">
+<label>Phone *</label>
+<input id="s_phone" placeholder="0788..." type="tel">
+<label>NIN Number *</label>
+<input id="s_nin" placeholder="e.g CM12345678ABCD" maxlength="14">
+<p class="small">Your NIN helps us track you and protect Employers. We keep it safe.</p>
+<label>Date of Birth *</label>
+<input id="s_dob" type="date" onchange="calcAge('s_dob','s_age')">
+<label>Your Age (auto)</label>
+<input id="s_age" placeholder="Age will show here" readonly>
+<label>Sub-county / Town Council in Kakumiro *</label>
+<select id="s_loc">
+<option value="">Select Sub-county *</option>
+<option>Birembo</option><option>Bwanswa</option><option>Igayaza Town Council</option><option>Kakumiro Town Council</option><option>Kasambya</option><option>Kisengwe</option><option>Kyabasaija</option><option>Kakindo</option><option>Kakindo Town Council</option><option>Kijangi</option><option>Kikoora</option><option>Kikwaya</option><option>Kitaihuka</option><option>Nalweyo</option><option>Nalweyo Town Council</option><option>Katikara</option><option>Kibijjo</option><option>Kisiita</option><option>Kisiita Town Council</option><option>Mpasaana</option><option>Mpasaana Town Council</option><option>Mwitanzige</option><option>Nkooko</option><option>Nkooko Town Council</option>
+</select>
+<label>Village *</label>
+<input id="s_village" placeholder="Type your Village e.g Kihweeza, Kakumiro Central">
+<label>How many years have you lived in this area? *</label>
+<input id="s_years" type="number" placeholder="e.g 5 years">
+<label>What work can you do? *</label>
+<select id="s_skill"><option value="">Select work *</option><option>House Maid / House Boy</option><option>Security Guard</option><option>Driver</option><option>Cleaner</option><option>Waiter / Waitress</option><option>Cook / Chef</option><option>Shop Attendant</option><option>Construction Worker</option><option>Farm Worker</option><option>Office / Computer</option><option>Other</option></select>
+<label>Your Experience</label>
+<textarea id="s_exp" placeholder="Tell us your experience..."></textarea>
+<label>Your LC1 Chairperson Name *</label>
+<input id="s_chair" placeholder="Chairperson Name e.g Mr. Mugisha">
+<label>Chairperson Phone Number *</label>
+<input id="s_chairphone" placeholder="Chairperson Phone e.g 0772..." type="tel">
 <button class="big" onclick="registerSeeker()">REGISTER FOR A JOB →</button>
 <div id="s_msg"></div>
 </div>
 
+<!-- EMPLOYER -->
 <div id="employer" class="card hide">
-<h2>2. Employer Registration</h2>
-<input id="e_name" placeholder="Your Name / Company Name *">
-<input id="e_phone" placeholder="Phone / WhatsApp *">
-<select id="e_need"><option value="">What worker do you need? *</option><option>House Maid</option><option>Security Guard</option><option>Driver</option><option>Cleaner</option><option>Waiter</option><option>Cook</option><option>Shop Attendant</option><option>Other</option></select>
-<textarea id="e_desc" placeholder="Describe the job, salary, location..."></textarea>
+<h2>2. Employer Registration - Kakumiro</h2>
+<label>Full Name / Company Name *</label>
+<input id="e_name" placeholder="Name as on NIN">
+<label>Phone / WhatsApp *</label>
+<input id="e_phone" placeholder="0788..." type="tel">
+<label>NIN Number *</label>
+<input id="e_nin" placeholder="e.g CM12345678ABCD" maxlength="14">
+<label>Date of Birth *</label>
+<input id="e_dob" type="date" onchange="calcAge('e_dob','e_age')">
+<label>Your Age (auto)</label>
+<input id="e_age" placeholder="Age will show here" readonly>
+<label>Sub-county / Town Council in Kakumiro *</label>
+<select id="e_loc">
+<option value="">Select Sub-county *</option>
+<option>Birembo</option><option>Bwanswa</option><option>Igayaza Town Council</option><option>Kakumiro Town Council</option><option>Kasambya</option><option>Kisengwe</option><option>Kyabasaija</option><option>Kakindo</option><option>Kakindo Town Council</option><option>Kijangi</option><option>Kikoora</option><option>Kikwaya</option><option>Kitaihuka</option><option>Nalweyo</option><option>Nalweyo Town Council</option><option>Katikara</option><option>Kibijjo</option><option>Kisiita</option><option>Kisiita Town Council</option><option>Mpasaana</option><option>Mpasaana Town Council</option><option>Mwitanzige</option><option>Nkooko</option><option>Nkooko Town Council</option>
+</select>
+<label>Village *</label>
+<input id="e_village" placeholder="Type your Village">
+<label>How many years have you lived in this area? *</label>
+<input id="e_years" type="number" placeholder="e.g 10 years">
+<label>What worker do you need? *</label>
+<select id="e_need"><option value="">Select *</option><option>House Maid</option><option>Security Guard</option><option>Driver</option><option>Cleaner</option><option>Waiter</option><option>Cook</option><option>Shop Attendant</option><option>Other</option></select>
+<label>Type of Business / Describe Job</label>
+<textarea id="e_desc" placeholder="Describe job, salary, location..."></textarea>
+<label>Your LC1 Chairperson Name *</label>
+<input id="e_chair" placeholder="Chairperson Name">
+<label>Chairperson Phone Number *</label>
+<input id="e_chairphone" placeholder="Chairperson Phone" type="tel">
 <button class="big" onclick="registerEmployer()">REGISTER AS EMPLOYER →</button>
 <div id="e_msg"></div>
 </div>
 
+<!-- POST JOB -->
 <div id="post" class="card hide">
-<h2>3. Post a Job</h2>
+<h2>3. Post a Job - Kakumiro</h2>
 <input id="p_title" placeholder="Job Title *">
 <input id="p_pay" placeholder="Salary *">
-<input id="p_loc" placeholder="Location *">
+<select id="p_loc"><option value="">Select Sub-county *</option><option>Birembo</option><option>Bwanswa</option><option>Igayaza Town Council</option><option>Kakumiro Town Council</option><option>Kasambya</option><option>Kisengwe</option><option>Kyabasaija</option><option>Kakindo</option><option>Kakindo Town Council</option><option>Kijangi</option><option>Kikoora</option><option>Kikwaya</option><option>Kitaihuka</option><option>Nalweyo</option><option>Nalweyo Town Council</option><option>Katikara</option><option>Kibijjo</option><option>Kisiita</option><option>Kisiita Town Council</option><option>Mpasaana</option><option>Mpasaana Town Council</option><option>Mwitanzige</option><option>Nkooko</option><option>Nkooko Town Council</option></select>
+<input id="p_village" placeholder="Village">
 <input id="p_phone" placeholder="Your Phone *">
-<textarea id="p_desc" placeholder="Describe the job..."></textarea>
+<textarea id="p_desc" placeholder="Describe job..."></textarea>
 <button class="big" onclick="postJob()">POST THIS JOB →</button>
 <div id="p_msg"></div>
 </div>
 
+<!-- FIND JOB -->
 <div id="find" class="card hide">
 <h2>4. Find a Job / Apply</h2>
-<input id="search" placeholder="Search... e.g Maid, Driver" onkeyup="showJobs()">
+<input id="search" placeholder="Search... e.g Maid, Driver, Kakumiro" onkeyup="showJobs()">
 <div id="jobs"></div>
 </div>
 
+<!-- CONTACT -->
 <div id="contact" class="card hide">
 <h2>Contact JPS</h2>
-<p><b>JPS - JOB PROBLEM SOLUTION</b><br>📍 Kampala, Uganda<br>📞 0788 855 081</p>
+<p><b>JPS - JOB PROBLEM SOLUTION</b><br>📍 Kakumiro, Uganda<br>📞 0788 855 081</p>
 <button class="big green" onclick="goWA('Hello JPS! I need help.')">CHAT ON WHATSAPP 💬</button><br><br>
 <button class="big" onclick="goWA('Hello JPS! I am a Job Seeker.')">I AM A JOB SEEKER</button><br><br>
 <button class="big" onclick="goWA('Hello JPS! I am an Employer. I need workers.')">I AM AN EMPLOYER</button>
 </div>
 
-<div class="footer">© 2026 JOB PROBLEM SOLUTION - JPS</div>
+<div class="footer">© 2026 JOB PROBLEM SOLUTION - JPS - KAKUMIRO<br>We verify with NIN + LC1 for safety</div>
 
 <script>
 var jobs=[
-{title:"House Maid in Muyenga",pay:"400,000/= per month",loc:"Kampala - Muyenga",desc:"Live-in maid. Cooking and cleaning.",phone:"0788855081"},
-{title:"Security Guard in Nakawa",pay:"350,000/= per month",loc:"Kampala - Nakawa",desc:"Night shift. Must have National ID.",phone:"0788855081"},
-{title:"Driver in Kololo",pay:"600,000/= per month",loc:"Kampala - Kololo",desc:"Must have driving permit.",phone:"0788855081"},
-{title:"Waiter in Kisementi",pay:"300,000/= + Tips",loc:"Kampala - Kisementi",desc:"Restaurant waiter.",phone:"0788855081"},
-{title:"Shop Attendant Downtown",pay:"350,000/= per month",loc:"Kampala - Downtown",desc:"Sell clothes.",phone:"0788855081"}
+{title:"House Maid in Kakumiro Town",pay:"400,000/= per month",loc:"Kakumiro Town Council",desc:"Live-in maid. Cooking and cleaning.",phone:"0788855081"},
+{title:"Security Guard in Igayaza",pay:"350,000/= per month",loc:"Igayaza Town Council",desc:"Night shift. Must have National ID.",phone:"0788855081"},
+{title:"Driver in Kakindo",pay:"600,000/= per month",loc:"Kakindo Town Council",desc:"Must have driving permit.",phone:"0788855081"},
+{title:"Waiter in Kisiita",pay:"300,000/= + Tips",loc:"Kisiita Town Council",desc:"Restaurant waiter.",phone:"0788855081"},
+{title:"Shop Attendant in Nalweyo",pay:"350,000/= per month",loc:"Nalweyo Town Council",desc:"Sell clothes.",phone:"0788855081"},
+{title:"Farm Worker in Birembo",pay:"300,000/= per month",loc:"Birembo",desc:"Farm work.",phone:"0788855081"}
 ];
+function calcAge(dobId,ageId){
+var d=document.getElementById(dobId).value;
+if(!d)return;
+var birth=new Date(d); var today=new Date();
+var age=today.getFullYear()-birth.getFullYear();
+var m=today.getMonth()-birth.getMonth();
+if(m<0||(m==0&&today.getDate()<birth.getDate()))age--;
+document.getElementById(ageId).value=age+" years";
+}
 function showTab(id,btn){
 var tabs=['seeker','employer','post','find','contact'];
 for(var i=0;i<tabs.length;i++){document.getElementById(tabs[i]).classList.add('hide');}
@@ -115,21 +180,36 @@ function goWA(txt){window.open('https://wa.me/256788855081?text='+encodeURICompo
 function registerSeeker(){
 var n=document.getElementById('s_name').value;
 var p=document.getElementById('s_phone').value;
+var nin=document.getElementById('s_nin').value;
+var dob=document.getElementById('s_dob').value;
+var age=document.getElementById('s_age').value;
 var l=document.getElementById('s_loc').value;
+var v=document.getElementById('s_village').value;
+var y=document.getElementById('s_years').value;
 var s=document.getElementById('s_skill').value;
-if(!n||!p||!l||!s){alert('Please fill Name, Phone, Location and Skill');return;}
-document.getElementById('s_msg').innerHTML='<div class="success">✅ Thank you '+n+'! You are Registered for '+s+' job! We will call you on '+p+'</div>';
-alert('Thank you '+n+'! You are Registered! Now we will open WhatsApp to send to JPS.');
-goWA('Hello JPS! I am '+n+'. I registered as Job Seeker for '+s+' job. I live in '+l+'. My phone '+p+'.');
+var ch=document.getElementById('s_chair').value;
+var chp=document.getElementById('s_chairphone').value;
+if(!n||!p||!nin||!dob||!l||!v||!y||!s||!ch||!chp){alert('Please fill ALL fields: Name, Phone, NIN, DOB, Sub-county, Village, Years lived, Skill, Chairperson Name + Phone');return;}
+document.getElementById('s_msg').innerHTML='<div class="success">✅ Thank you '+n+'! Registered! Age: '+age+'. We will verify with your Chairperson '+ch+'.</div>';
+alert('Thank you '+n+'! Registered! Opening WhatsApp to send to JPS.');
+goWA('Hello JPS! JOB SEEKER REGISTRATION:\nName: '+n+'\nPhone: '+p+'\nNIN: '+nin+'\nDOB: '+dob+' Age: '+age+'\nSub-county: '+l+'\nVillage: '+v+'\nYears lived: '+y+'\nSkill: '+s+'\nChairperson: '+ch+' Phone: '+chp);
 }
 function registerEmployer(){
 var n=document.getElementById('e_name').value;
 var p=document.getElementById('e_phone').value;
+var nin=document.getElementById('e_nin').value;
+var dob=document.getElementById('e_dob').value;
+var age=document.getElementById('e_age').value;
+var l=document.getElementById('e_loc').value;
+var v=document.getElementById('e_village').value;
+var y=document.getElementById('e_years').value;
 var need=document.getElementById('e_need').value;
-if(!n||!p||!need){alert('Please fill Name, Phone, Worker Needed');return;}
-document.getElementById('e_msg').innerHTML='<div class="success">✅ Thank you '+n+'! Registered as Employer!</div>';
+var ch=document.getElementById('e_chair').value;
+var chp=document.getElementById('e_chairphone').value;
+if(!n||!p||!nin||!dob||!l||!v||!y||!need||!ch||!chp){alert('Please fill ALL fields: Name, Phone, NIN, DOB, Sub-county, Village, Years lived, Worker Needed, Chairperson Name + Phone');return;}
+document.getElementById('e_msg').innerHTML='<div class="success">✅ Thank you '+n+'! Registered as Employer! Age: '+age+'. We will verify with Chairperson '+ch+'.</div>';
 alert('Thank you '+n+'! Registered as Employer!');
-goWA('Hello JPS! I am '+n+'. I am an Employer. I need '+need+' worker. My phone '+p+'.');
+goWA('Hello JPS! EMPLOYER REGISTRATION:\nName: '+n+'\nPhone: '+p+'\nNIN: '+nin+'\nDOB: '+dob+' Age: '+age+'\nSub-county: '+l+'\nVillage: '+v+'\nYears lived: '+y+'\nNeed: '+need+'\nChairperson: '+ch+' Phone: '+chp);
 }
 function postJob(){
 var t=document.getElementById('p_title').value;
@@ -137,12 +217,11 @@ var pay=document.getElementById('p_pay').value;
 var loc=document.getElementById('p_loc').value;
 var ph=document.getElementById('p_phone').value;
 var d=document.getElementById('p_desc').value;
-if(!t||!pay||!loc||!ph){alert('Please fill Title, Salary, Location, Phone');return;}
+if(!t||!pay||!loc||!ph){alert('Please fill Title, Salary, Sub-county, Phone');return;}
 jobs.unshift({title:t,pay:pay,loc:loc,desc:d,phone:ph});
 document.getElementById('p_msg').innerHTML='<div class="success">✅ Your Job "'+t+'" is POSTED!</div>';
 alert('Your Job is POSTED!');
-showTab('find',null);
-showJobs();
+showTab('find',null);showJobs();
 }
 function applyJob(i){
 var j=jobs[i];
@@ -150,7 +229,7 @@ var name=prompt('Your Name to Apply for: '+j.title);
 if(!name)return;
 var myphone=prompt('Your Phone:');
 alert('Thank you '+name+'! You applied for '+j.title+'. We will call you!');
-goWA('Hello JPS! I am '+name+', phone '+myphone+'. I want to APPLY for job: '+j.title+'.');
+goWA('Hello JPS! I am '+name+', phone '+myphone+'. I want to APPLY for job: '+j.title+' in '+j.loc+'.');
 }
 showJobs();
 </script>
