@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +8,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;padding-bottom:80px}
-.header{background:#0b6e4f;color:white;text-align:center;padding:20px 10px}
-.header h1{margin:0;font-size:24px}
-.header p{margin:5px 0 0;font-size:14px}
+.header{background:white;color:#0b6e4f;text-align:center;padding:15px 10px}
+.header img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #0b6e4f}
+.header h1{margin:5px 0 0;font-size:24px;color:#0b6e4f}
+.header p{margin:5px 0 0;font-size:14px;color:#333}
 .tabs{display:flex;overflow-x:auto;background:white;position:sticky;top:0;z-index:10}
 .tabs button{flex:1;min-width:90px;padding:12px 5px;border:none;background:white;font-weight:bold;cursor:pointer;border-bottom:3px solid transparent}
 .tabs button.active{border-bottom:3px solid #0b6e4f;color:#0b6e4f}
@@ -23,12 +25,14 @@ small{color:#666}
 .hidden{display:none}
 .success{background:#e6ffe6;border:2px solid #0b6e4f;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;text-align:center}
 .codebox{background:#fff3cd;border:2px dashed #ff7a00;padding:15px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold}
+label{font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
 <div class="header">
+<img src="logo.png" alt="JPS Logo">
 <h1>🌾 JPS - KAKUMIRO</h1>
-<p>Job Placement System | Verified with NIN + LC1 Chairperson</p>
+<p>Job Problem Solution Limited | Kisiita Town Council</p>
 <p>📞 0788 855 081 | Kakumiro District</p>
 </div>
 <div class="tabs">
@@ -48,6 +52,14 @@ small{color:#666}
 <label>Date of Birth</label>
 <input id="w_dob" type="date" onchange="calcAge('w_dob','w_age')">
 <input id="w_age" placeholder="Age" readonly>
+<label>Gender / Sex *</label>
+<select id="w_gender"><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
+<label>Marital Status *</label>
+<select id="w_status"><option value="">Select Status</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select>
+<label>Religion *</label>
+<select id="w_religion"><option value="">Select Religion</option><option>Catholic</option><option>Anglican (Church of Uganda)</option><option>Pentecostal / Born Again</option><option>Seventh Day Adventist (SDA)</option><option>Muslim</option><option>Orthodox</option><option>Traditional / African Religion</option><option>Other</option></select>
+<label>Language You Speak *</label>
+<select id="w_lang"><option value="">Select Language</option><option>Runyoro</option><option>Rutooro</option><option>Runyankore</option><option>Luganda</option><option>Lusoga</option><option>Lugisu / Lumasaba</option><option>Luo / Acholi / Langi</option><option>Ateso</option><option>English</option><option>Swahili</option><option>Other</option></select>
 <input id="w_subcounty" placeholder="Sub-county *">
 <input id="w_village" placeholder="Village *">
 <input id="w_years" placeholder="Years lived in Village">
@@ -68,6 +80,14 @@ small{color:#666}
 <label>Date of Birth</label>
 <input id="e_dob" type="date" onchange="calcAge('e_dob','e_age')">
 <input id="e_age" placeholder="Age" readonly>
+<label>Gender / Sex *</label>
+<select id="e_gender"><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
+<label>Marital Status *</label>
+<select id="e_status"><option value="">Select Status</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select>
+<label>Religion *</label>
+<select id="e_religion"><option value="">Select Religion</option><option>Catholic</option><option>Anglican (Church of Uganda)</option><option>Pentecostal / Born Again</option><option>Seventh Day Adventist (SDA)</option><option>Muslim</option><option>Orthodox</option><option>Traditional / African Religion</option><option>Other</option></select>
+<label>Language You Speak *</label>
+<select id="e_lang"><option value="">Select Language</option><option>Runyoro</option><option>Rutooro</option><option>Runyankore</option><option>Luganda</option><option>Lusoga</option><option>Lugisu / Lumasaba</option><option>Luo / Acholi / Langi</option><option>Ateso</option><option>English</option><option>Swahili</option><option>Other</option></select>
 <input id="e_subcounty" placeholder="Sub-county *">
 <input id="e_village" placeholder="Village *">
 <input id="e_years" placeholder="Years lived in Village">
@@ -90,11 +110,19 @@ small{color:#666}
 <p><small>👉 Advice: Keep checking this match every day! If you have a match, JPS Director will call you!</small></p>
 </div>
 <div id="postjob" class="card hidden">
-<h2>📢 Post a Job</h2>
+<h2>📢 Post a Job - Choose Worker You Want</h2>
 <input id="j_title" placeholder="Job Title e.g Shop Attendant">
 <input id="j_subcounty" placeholder="Sub-county">
 <input id="j_salary" placeholder="Salary e.g 300,000">
 <textarea id="j_desc" placeholder="Job Description"></textarea>
+<label>Worker Gender You Want</label>
+<select id="j_gender"><option value="">Any Gender</option><option>Male</option><option>Female</option></select>
+<label>Worker Religion You Want</label>
+<select id="j_religion"><option value="">Any Religion</option><option>Catholic</option><option>Anglican (Church of Uganda)</option><option>Pentecostal / Born Again</option><option>Seventh Day Adventist (SDA)</option><option>Muslim</option><option>Orthodox</option><option>Traditional / African Religion</option><option>Other</option></select>
+<label>Worker Status You Want</label>
+<select id="j_status"><option value="">Any Status</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select>
+<label>Worker Language You Want</label>
+<select id="j_lang"><option value="">Any Language</option><option>Runyoro</option><option>Rutooro</option><option>Runyankore</option><option>Luganda</option><option>Lusoga</option><option>Lugisu / Lumasaba</option><option>Luo / Acholi / Langi</option><option>Ateso</option><option>English</option><option>Swahili</option><option>Other</option></select>
 <input id="j_phone" placeholder="Your Phone">
 <button class="btn" onclick="postJob()">📢 POST JOB</button>
 <p id="j_msg"></p>
@@ -106,7 +134,7 @@ small{color:#666}
 </div>
 <div id="contact" class="card hidden">
 <h2>📞 Contact JPS</h2>
-<p><b>Asafu Akankwasa - JPS Director</b><br>Kakumiro District<br>Phone: 0788 855 081</p>
+<p><b>Asafu Akankwasa - JPS Director</b><br>Kisiita Town Council, Kakumiro District<br>Phone: 0788 855 081</p>
 <button class="btn" onclick="window.open('https://wa.me/256788855081?text=Hello JPS, I need help','_blank')">💬 WHATSAPP JPS DIRECTOR</button>
 </div>
 <div id="admin" class="card hidden">
@@ -125,7 +153,7 @@ small{color:#666}
 </div>
 <script>
 const SUPABASE_URL = "https://oamvmcmssbnhvwussupf.supabase.co";
-const SUPABASE_KEY = "PASTE_YOUR_ANON_KEY_HERE";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hbXZtY21zc2JuaHZ3dXNzdXBmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODEzMTksImV4cCI6MjExMjI1NzMxOX0.wttSa30cKMHf6RdTAwsMX6uE7mW47f4gk8Xjbcchqjs";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 function showTab(id, btn){
   document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
@@ -153,7 +181,7 @@ async function registerWorker(){
   let skill = document.getElementById('w_skill').value;
   let {data:all} = await supabaseClient.from('workers').select('id');
   let code = makeCode("W", all ? all.length : 0);
-  let data = {name:name, phone:document.getElementById('w_phone').value, nin:document.getElementById('w_nin').value, dob:document.getElementById('w_dob').value, age:document.getElementById('w_age').value, subcounty:document.getElementById('w_subcounty').value, village:document.getElementById('w_village').value, years_lived:document.getElementById('w_years').value, skill:skill, chairperson_name:document.getElementById('w_chair').value, chairperson_phone:document.getElementById('w_chairphone').value, code:code};
+  let data = {name:name, phone:document.getElementById('w_phone').value, nin:document.getElementById('w_nin').value, dob:document.getElementById('w_dob').value, age:document.getElementById('w_age').value, gender:document.getElementById('w_gender').value, marital_status:document.getElementById('w_status').value, religion:document.getElementById('w_religion').value, language:document.getElementById('w_lang').value, subcounty:document.getElementById('w_subcounty').value, village:document.getElementById('w_village').value, years_lived:document.getElementById('w_years').value, skill:skill, chairperson_name:document.getElementById('w_chair').value, chairperson_phone:document.getElementById('w_chairphone').value, code:code};
   if(!name || !data.phone || !skill){ document.getElementById('w_msg').innerHTML="Please fill Name, Phone and Skill"; return; }
   let {error} = await supabaseClient.from('workers').insert([data]);
   if(error){ document.getElementById('w_msg').innerHTML="❌ Error: "+error.message; return; }
@@ -169,7 +197,7 @@ async function registerEmployer(){
   let need = document.getElementById('e_need').value;
   let {data:all} = await supabaseClient.from('employers').select('id');
   let code = makeCode("E", all ? all.length : 0);
-  let data = {name:name, phone:document.getElementById('e_phone').value, nin:document.getElementById('e_nin').value, dob:document.getElementById('e_dob').value, age:document.getElementById('e_age').value, subcounty:document.getElementById('e_subcounty').value, village:document.getElementById('e_village').value, years_lived:document.getElementById('e_years').value, need:need, chairperson_name:document.getElementById('e_chair').value, chairperson_phone:document.getElementById('e_chairphone').value, code:code};
+  let data = {name:name, phone:document.getElementById('e_phone').value, nin:document.getElementById('e_nin').value, dob:document.getElementById('e_dob').value, age:document.getElementById('e_age').value, gender:document.getElementById('e_gender').value, marital_status:document.getElementById('e_status').value, religion:document.getElementById('e_religion').value, language:document.getElementById('e_lang').value, subcounty:document.getElementById('e_subcounty').value, village:document.getElementById('e_village').value, years_lived:document.getElementById('e_years').value, need:need, chairperson_name:document.getElementById('e_chair').value, chairperson_phone:document.getElementById('e_chairphone').value, code:code};
   if(!name || !data.phone || !need){ document.getElementById('e_msg').innerHTML="Please fill Name, Phone and Need"; return; }
   let {error} = await supabaseClient.from('employers').insert([data]);
   if(error){ document.getElementById('e_msg').innerHTML="❌ Error: "+error.message; return; }
@@ -207,7 +235,7 @@ async function checkMyMatch(){
   document.getElementById('checkMsg').innerHTML = "❌ No record found for "+code+". Please check your Unique Number and try again. Example: JPS/W/001";
 }
 async function postJob(){
-  let data = {title:document.getElementById('j_title').value, subcounty:document.getElementById('j_subcounty').value, salary:document.getElementById('j_salary').value, description:document.getElementById('j_desc').value, phone:document.getElementById('j_phone').value};
+  let data = {title:document.getElementById('j_title').value, subcounty:document.getElementById('j_subcounty').value, salary:document.getElementById('j_salary').value, description:document.getElementById('j_desc').value, gender_needed:document.getElementById('j_gender').value, religion_needed:document.getElementById('j_religion').value, status_needed:document.getElementById('j_status').value, language_needed:document.getElementById('j_lang').value, phone:document.getElementById('j_phone').value};
   let {error} = await supabaseClient.from('jobs').insert([data]);
   document.getElementById('j_msg').innerText = error ? "❌ Error: "+error.message : "✅ Job Posted!";
 }
@@ -215,7 +243,7 @@ async function loadJobs(){
   let {data} = await supabaseClient.from('jobs').select('*').order('id',{ascending:false});
   let html = "";
   if(!data || data.length==0) html="No jobs yet.";
-  else data.forEach(j=>{ html+=`<div class="card"><b>${j.title||''}</b><br>${j.subcounty||''} | ${j.salary||''}<br>${j.description||''}<br>📞 ${j.phone||''}</div>`; });
+  else data.forEach(j=>{ html+=`<div class="card"><b>${j.title||''}</b><br>${j.subcounty||''} | ${j.salary||''}<br>${j.description||''}<br>👤 Wants: ${j.gender_needed||'Any'} | ${j.religion_needed||'Any'} | ${j.status_needed||'Any'} | ${j.language_needed||'Any'}<br>📞 ${j.phone||''}</div>`; });
   document.getElementById('jobsList').innerHTML = html;
 }
 async function loadMatches(){
@@ -227,7 +255,7 @@ async function loadMatches(){
       employers.forEach(e=>{
         if(w.skill && e.need && w.skill.trim().toLowerCase() === e.need.trim().toLowerCase()){
           found++;
-          html+=`<div class="card match"><span class="badge">MATCH 🔥 ${w.skill}</span><br><br><b>👷 Worker:</b> ${w.name} (${w.code||''})<br>📞 ${w.phone}<br>📍 ${w.subcounty||''} - ${w.village||''}<br><br><b>🏢 Employer:</b> ${e.name} (${e.code||''})<br>📞 ${e.phone}<br>📍 ${e.subcounty||''} - ${e.village||''}<br><br><a href="tel:${w.phone}"><button class="btn">📞 CALL WORKER</button></a><br><a href="tel:${e.phone}"><button class="btn btn-orange">📞 CALL EMPLOYER</button></a></div>`;
+          html+=`<div class="card match"><span class="badge">MATCH 🔥 ${w.skill}</span><br><br><b>👷 Worker:</b> ${w.name} (${w.code||''})<br>📞 ${w.phone}<br>👤 ${w.gender||''} | ${w.marital_status||''} | ${w.religion||''} | ${w.language||''}<br>📍 ${w.subcounty||''} - ${w.village||''}<br><br><b>🏢 Employer:</b> ${e.name} (${e.code||''})<br>📞 ${e.phone}<br>👤 ${e.gender||''} | ${e.marital_status||''} | ${e.religion||''} | ${e.language||''}<br>📍 ${e.subcounty||''} - ${e.village||''}<br><br><a href="tel:${w.phone}"><button class="btn">📞 CALL WORKER</button></a><br><a href="tel:${e.phone}"><button class="btn btn-orange">📞 CALL EMPLOYER</button></a></div>`;
         }
       });
     });
