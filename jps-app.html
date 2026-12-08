@@ -266,3 +266,41 @@ async function loadMatches(){
 </script>
 </body>
 </html>
+<script>
+// RED WARNING FOR ALL EMPTY BOXES - ADD ONLY, DELETE NOTHING
+document.querySelectorAll('form').forEach(form=>{
+  form.addEventListener('submit', function(e){
+    let all = form.querySelectorAll('input, select, textarea');
+    let firstBad = null;
+    let badCount = 0;
+    all.forEach(el=>{
+      if(el.type==='submit'||el.type==='button'||el.type==='hidden') return;
+      // clean old
+      el.style.border=''; el.style.background='';
+      let next = el.nextElementSibling;
+      if(next && next.classList && next.classList.contains('my-red-msg')) next.remove();
+      let v = el.value ? el.value.trim() : '';
+      let isEmpty = (v==='' || v==='Select Gender' || v==='Select Status' || v==='Select Religion' || v==='Select Language' || v==='Select Skill' || v.startsWith('Select'));
+      if(isEmpty){
+        badCount++;
+        el.style.border='3px solid red';
+        el.style.background='#ffe6e6';
+        let msg=document.createElement('div');
+        msg.className='my-red-msg';
+        msg.style.color='red'; msg.style.fontWeight='bold'; msg.style.fontSize='13px';
+        msg.textContent='⚠️ Please fill this! You jumped it!';
+        el.after(msg);
+        if(!firstBad) firstBad=el;
+      }
+    });
+    if(badCount>0){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      firstBad.scrollIntoView({behavior:'smooth', block:'center'});
+      firstBad.focus();
+      alert('You jumped '+badCount+' boxes! Fill all RED boxes!');
+      return false;
+    }
+  }, true);
+});
+</script>
