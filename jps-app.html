@@ -1,209 +1,240 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JPS - JOB PROBLEM SOLUTION - KAKUMIRO</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPS - Job Placement System Kakumiro</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;margin:0;background:#f2f2f2}
-.header{background:#0b5ed7;color:white;padding:20px;text-align:center}
-.nav{display:flex;background:white;position:sticky;top:0;overflow-x:auto}
-.nav button{flex:1;padding:12px;border:none;background:white;font-weight:bold;white-space:nowrap}
-.nav button.active{background:#0b5ed7;color:white}
-.card{background:white;margin:12px;padding:15px;border-radius:10px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button.big{width:100%;padding:14px;background:#0b5ed7;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold}
-button.green{background:#25D366}
-.job{border:1px solid #ddd;padding:12px;border-radius:8px;margin:10px 0}
-.job b{color:#0b5ed7}
-.success{background:#d4edda;padding:12px;border-radius:8px;text-align:center}
-.match{background:#fff3cd;padding:12px;border-radius:8px;margin:10px 0;border:2px solid #ffc107}
-.hide{display:none}
-label{font-weight:bold;font-size:13px}
-.small{font-size:12px;color:#555}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;padding-bottom:80px}
+.header{background:#0b6e4f;color:white;text-align:center;padding:20px 10px}
+.header h1{margin:0;font-size:24px}
+.header p{margin:5px 0 0;font-size:14px}
+.tabs{display:flex;overflow-x:auto;background:white;position:sticky;top:0;z-index:10}
+.tabs button{flex:1;min-width:90px;padding:12px 5px;border:none;background:white;font-weight:bold;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.active{border-bottom:3px solid #0b6e4f;color:#0b6e4f}
+.card{background:white;margin:12px;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;font-size:15px}
+.btn{background:#0b6e4f;color:white;border:none;padding:14px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+.btn-orange{background:#ff7a00}
+.match{border-left:5px solid #ff7a00;background:#fff8f0}
+.badge{background:#0b6e4f;color:white;padding:4px 10px;border-radius:20px;font-size:12px}
+small{color:#666}
+.hidden{display:none}
+.success{background:#e6ffe6;border:2px solid #0b6e4f;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;text-align:center}
+.codebox{background:#fff3cd;border:2px dashed #ff7a00;padding:15px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="header">
-<h1>JPS</h1><h2>JOB PROBLEM SOLUTION</h2>
-<p>KAKUMIRO DISTRICT | 📞 0788 855 081</p>
-<p class="small">Verified with NIN + LC1 Chairperson | Auto-Matching ON ✅</p>
+<h1>🌾 JPS - KAKUMIRO</h1>
+<p>Job Placement System | Verified with NIN + LC1 Chairperson</p>
+<p>📞 0788 855 081 | Kakumiro District</p>
 </div>
-<div class="nav">
+<div class="tabs">
 <button onclick="showTab('seeker',this)" class="active">Job Seeker</button>
 <button onclick="showTab('employer',this)">Employer</button>
-<button onclick="showTab('post',this)">Post a Job</button>
-<button onclick="showTab('find',this)">Find a Job</button>
-<button onclick="showTab('matches',this)">Matches 🔥</button>
+<button onclick="showTab('check',this)">Check My Match ✅</button>
+<button onclick="showTab('postjob',this)">Post a Job</button>
+<button onclick="showTab('findjob',this)">Find a Job</button>
 <button onclick="showTab('contact',this)">Contact</button>
+<button onclick="showTab('admin',this)">Admin 🔒</button>
 </div>
-
 <div id="seeker" class="card">
-<h2>1. Job Seeker - Kakumiro</h2>
-<label>Full Name *</label><input id="s_name" placeholder="Name as on NIN">
-<label>Phone *</label><input id="s_phone" placeholder="0788..." type="tel">
-<label>NIN *</label><input id="s_nin" placeholder="CM12345678ABCD" maxlength="14">
-<label>Date of Birth *</label><input id="s_dob" type="date" onchange="calcAge('s_dob','s_age')">
-<label>Age (auto)</label><input id="s_age" readonly placeholder="Age will show">
-<label>Sub-county *</label>
-<select id="s_loc"><option value="">Select *</option><option>Birembo</option><option>Bwanswa</option><option>Igayaza Town Council</option><option>Kakumiro Town Council</option><option>Kasambya</option><option>Kisengwe</option><option>Kyabasaija</option><option>Kakindo</option><option>Kakindo Town Council</option><option>Kijangi</option><option>Kikoora</option><option>Kikwaya</option><option>Kitaihuka</option><option>Nalweyo</option><option>Nalweyo Town Council</option><option>Katikara</option><option>Kibijjo</option><option>Kisiita</option><option>Kisiita Town Council</option><option>Mpasaana</option><option>Mpasaana Town Council</option><option>Mwitanzige</option><option>Nkooko</option><option>Nkooko Town Council</option></select>
-<label>Village *</label><input id="s_village" placeholder="Village">
-<label>Years lived in this area? *</label><input id="s_years" type="number" placeholder="e.g 5">
-<label>What work can you do? *</label>
-<select id="s_skill"><option value="">Select *</option><option>House Maid</option><option>Security Guard</option><option>Driver</option><option>Cleaner</option><option>Waiter</option><option>Cook</option><option>Shop Attendant</option><option>Construction Worker</option><option>Farm Worker</option><option>Office / Computer</option><option>Other</option></select>
-<label>Experience</label><textarea id="s_exp" placeholder="Experience..."></textarea>
-<label>LC1 Chairperson Name *</label><input id="s_chair" placeholder="Chairperson Name">
-<label>Chairperson Phone *</label><input id="s_chairphone" placeholder="0772..." type="tel">
-<button class="big" onclick="registerSeeker()">REGISTER + FIND MATCH →</button>
-<div id="s_msg"></div>
+<h2>👷 Worker Registration</h2>
+<input id="w_name" placeholder="Full Name *">
+<input id="w_phone" placeholder="Phone e.g 0788... *">
+<input id="w_nin" placeholder="NIN *">
+<label>Date of Birth</label>
+<input id="w_dob" type="date" onchange="calcAge('w_dob','w_age')">
+<input id="w_age" placeholder="Age" readonly>
+<input id="w_subcounty" placeholder="Sub-county *">
+<input id="w_village" placeholder="Village *">
+<input id="w_years" placeholder="Years lived in Village">
+<select id="w_skill">
+<option value="">Select Skill *</option>
+<option>Shop Attendant</option><option>Construction</option><option>Farming</option><option>Boda Boda</option><option>Cooking / Catering</option><option>Cleaning</option><option>Security Guard</option><option>Driver</option><option>Salon / Hairdressing</option><option>Tailoring</option><option>Teaching</option><option>Other</option>
+</select>
+<input id="w_chair" placeholder="LC1 Chairperson Name *">
+<input id="w_chairphone" placeholder="Chairperson Phone *">
+<button class="btn" onclick="registerWorker()">✅ REGISTER AS WORKER</button>
+<div id="w_msg"></div>
 </div>
-
-<div id="employer" class="card hide">
-<h2>2. Employer - Kakumiro</h2>
-<label>Full Name / Company *</label><input id="e_name" placeholder="Name as on NIN">
-<label>Phone *</label><input id="e_phone" placeholder="0788..." type="tel">
-<label>NIN *</label><input id="e_nin" placeholder="CM..." maxlength="14">
-<label>Date of Birth *</label><input id="e_dob" type="date" onchange="calcAge('e_dob','e_age')">
-<label>Age (auto)</label><input id="e_age" readonly placeholder="Age will show">
-<label>Sub-county *</label>
-<select id="e_loc"><option value="">Select *</option><option>Birembo</option><option>Bwanswa</option><option>Igayaza Town Council</option><option>Kakumiro Town Council</option><option>Kasambya</option><option>Kisengwe</option><option>Kyabasaija</option><option>Kakindo</option><option>Kakindo Town Council</option><option>Kijangi</option><option>Kikoora</option><option>Kikwaya</option><option>Kitaihuka</option><option>Nalweyo</option><option>Nalweyo Town Council</option><option>Katikara</option><option>Kibijjo</option><option>Kisiita</option><option>Kisiita Town Council</option><option>Mpasaana</option><option>Mpasaana Town Council</option><option>Mwitanzige</option><option>Nkooko</option><option>Nkooko Town Council</option></select>
-<label>Village *</label><input id="e_village" placeholder="Village">
-<label>Years lived in this area? *</label><input id="e_years" type="number" placeholder="e.g 10">
-<label>What worker do you need? *</label>
-<select id="e_need"><option value="">Select *</option><option>House Maid</option><option>Security Guard</option><option>Driver</option><option>Cleaner</option><option>Waiter</option><option>Cook</option><option>Shop Attendant</option><option>Other</option></select>
-<label>Describe Job</label><textarea id="e_desc" placeholder="Salary, location..."></textarea>
-<label>LC1 Chairperson Name *</label><input id="e_chair" placeholder="Chairperson Name">
-<label>Chairperson Phone *</label><input id="e_chairphone" placeholder="0772..." type="tel">
-<button class="big" onclick="registerEmployer()">REGISTER + FIND WORKERS →</button>
+<div id="employer" class="card hidden">
+<h2>🏢 Employer Registration</h2>
+<input id="e_name" placeholder="Full Name / Business Name *">
+<input id="e_phone" placeholder="Phone e.g 0788... *">
+<input id="e_nin" placeholder="NIN *">
+<label>Date of Birth</label>
+<input id="e_dob" type="date" onchange="calcAge('e_dob','e_age')">
+<input id="e_age" placeholder="Age" readonly>
+<input id="e_subcounty" placeholder="Sub-county *">
+<input id="e_village" placeholder="Village *">
+<input id="e_years" placeholder="Years lived in Village">
+<select id="e_need">
+<option value="">Select What Worker You Need *</option>
+<option>Shop Attendant</option><option>Construction</option><option>Farming</option><option>Boda Boda</option><option>Cooking / Catering</option><option>Cleaning</option><option>Security Guard</option><option>Driver</option><option>Salon / Hairdressing</option><option>Tailoring</option><option>Teaching</option><option>Other</option>
+</select>
+<input id="e_chair" placeholder="LC1 Chairperson Name *">
+<input id="e_chairphone" placeholder="Chairperson Phone *">
+<button class="btn btn-orange" onclick="registerEmployer()">✅ REGISTER AS EMPLOYER</button>
 <div id="e_msg"></div>
 </div>
-
-<div id="post" class="card hide">
-<h2>3. Post a Job</h2>
-<input id="p_title" placeholder="Job Title *"><input id="p_pay" placeholder="Salary *">
-<select id="p_loc"><option value="">Select Sub-county *</option><option>Birembo</option><option>Bwanswa</option><option>Igayaza Town Council</option><option>Kakumiro Town Council</option><option>Kasambya</option><option>Kisengwe</option><option>Kyabasaija</option><option>Kakindo</option><option>Kakindo Town Council</option><option>Kijangi</option><option>Kikoora</option><option>Kikwaya</option><option>Kitaihuka</option><option>Nalweyo</option><option>Nalweyo Town Council</option><option>Katikara</option><option>Kibijjo</option><option>Kisiita</option><option>Kisiita Town Council</option><option>Mpasaana</option><option>Mpasaana Town Council</option><option>Mwitanzige</option><option>Nkooko</option><option>Nkooko Town Council</option></select>
-<input id="p_village" placeholder="Village"><input id="p_phone" placeholder="Your Phone *"><textarea id="p_desc" placeholder="Describe job..."></textarea>
-<button class="big" onclick="postJob()">POST THIS JOB →</button><div id="p_msg"></div>
+<div id="check" class="card hidden">
+<h2>✅ Check My Match</h2>
+<p>Keep checking your match! JPS Director is searching for you! Enter your Unique Number you got when you registered.</p>
+<p><small>Worker: JPS/W/001 &nbsp;|&nbsp; Employer: JPS/E/001</small></p>
+<input id="checkCode" placeholder="Enter Unique Number e.g JPS/W/001">
+<button class="btn btn-orange" onclick="checkMyMatch()">🔍 CHECK MY MATCH NOW</button>
+<div id="checkMsg"></div>
+<p><small>👉 Advice: Keep checking this match every day! If you have a match, JPS Director will call you!</small></p>
 </div>
-
-<div id="find" class="card hide">
-<h2>4. Find a Job / Apply</h2>
-<input id="search" placeholder="Search... Maid, Driver, Kakumiro" onkeyup="showJobs()">
-<div id="jobs"></div>
+<div id="postjob" class="card hidden">
+<h2>📢 Post a Job</h2>
+<input id="j_title" placeholder="Job Title e.g Shop Attendant">
+<input id="j_subcounty" placeholder="Sub-county">
+<input id="j_salary" placeholder="Salary e.g 300,000">
+<textarea id="j_desc" placeholder="Job Description"></textarea>
+<input id="j_phone" placeholder="Your Phone">
+<button class="btn" onclick="postJob()">📢 POST JOB</button>
+<p id="j_msg"></p>
 </div>
-
-<div id="matches" class="card hide">
-<h2>🔥 Automatic Matches</h2>
-<p class="small">Workers and Employers in SAME Sub-county + SAME Work = MATCH!</p>
-<button class="big" onclick="loadMatches()">SHOW ALL MATCHES NOW</button>
-<div id="matchList"></div>
+<div id="findjob" class="card hidden">
+<h2>🔍 Find a Job</h2>
+<button class="btn" onclick="loadJobs()">🔄 SHOW ALL JOBS</button>
+<div id="jobsList"></div>
 </div>
-
-<div id="contact" class="card hide">
-<h2>Contact JPS</h2><p><b>JPS - JOB PROBLEM SOLUTION</b><br>📍 Kakumiro, Uganda<br>📞 0788 855 081</p>
-<button class="big green" onclick="goWA('Hello JPS! I need help.')">CHAT ON WHATSAPP 💬</button>
+<div id="contact" class="card hidden">
+<h2>📞 Contact JPS</h2>
+<p><b>Asafu Akankwasa - JPS Director</b><br>Kakumiro District<br>Phone: 0788 855 081</p>
+<button class="btn" onclick="window.open('https://wa.me/256788855081?text=Hello JPS, I need help','_blank')">💬 WHATSAPP JPS DIRECTOR</button>
 </div>
-<div style="text-align:center;padding:15px;color:#777;font-size:13px">© 2026 JPS - KAKUMIRO | Verified with NIN + LC1</div>
-
+<div id="admin" class="card hidden">
+<h2>🔒 Admin - Director Only</h2>
+<div id="adminLogin">
+<p>Enter Director Code to see Matches:</p>
+<input id="adminPass" placeholder="Enter Director Code e.g JPS/D/001">
+<button class="btn" onclick="checkAdmin()">🔓 OPEN MATCHES</button>
+<p id="adminMsg"></p>
+</div>
+<div id="adminContent" class="hidden">
+<h3>🔥 All Matches - SECRET</h3>
+<button class="btn btn-orange" onclick="loadMatches()">🔥 SHOW ALL MATCHES NOW</button>
+<div id="matchesList"></div>
+</div>
+</div>
 <script>
 const SUPABASE_URL = "https://oamvmcmssbnhvwussupf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_mDT96jnbEyWzJWiJvS-1Ag_kKGlDRBT";
+const SUPABASE_KEY = "PASTE_YOUR_ANON_KEY_HERE";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-function calcAge(dobId,ageId){
-var d=document.getElementById(dobId).value; if(!d)return;
-var birth=new Date(d); var today=new Date();
-var age=today.getFullYear()-birth.getFullYear();
-var m=today.getMonth()-birth.getMonth();
-if(m<0||(m==0&&today.getDate()<birth.getDate()))age--;
-document.getElementById(ageId).value=age+" years";
+function showTab(id, btn){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
 }
-function showTab(id,btn){
-['seeker','employer','post','find','matches','contact'].forEach(function(t){document.getElementById(t).classList.add('hide');});
-document.getElementById(id).classList.remove('hide');
-document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active');});
-if(btn)btn.classList.add('active');
-if(id=='find')showJobs(); if(id=='matches')loadMatches();
+function calcAge(dobId, ageId){
+  let dob = new Date(document.getElementById(dobId).value);
+  let age = new Date().getFullYear() - dob.getFullYear();
+  document.getElementById(ageId).value = age;
 }
-function goWA(txt){window.open('https://wa.me/256788855081?text='+encodeURIComponent(txt),'_blank');}
-
-async function registerSeeker(){
-var n=document.getElementById('s_name').value, p=document.getElementById('s_phone').value, nin=document.getElementById('s_nin').value, dob=document.getElementById('s_dob').value, age=document.getElementById('s_age').value, l=document.getElementById('s_loc').value, v=document.getElementById('s_village').value, y=document.getElementById('s_years').value, s=document.getElementById('s_skill').value, ch=document.getElementById('s_chair').value, chp=document.getElementById('s_chairphone').value, ex=document.getElementById('s_exp').value;
-if(!n||!p||!nin||!dob||!l||!v||!y||!s||!ch||!chp){alert('Please fill ALL fields!');return;}
-document.getElementById('s_msg').innerHTML='Saving to Supabase... Please wait...';
-var res = await supabaseClient.from('workers').insert([{name:n,phone:p,nin:nin,dob:dob,age:age,subcounty:l,village:v,years_lived:y,skill:s,experience:ex,chair_name:ch,chair_phone:chp}]);
-if(res.error){alert('Error: '+res.error.message); document.getElementById('s_msg').innerHTML=''; return;}
-document.getElementById('s_msg').innerHTML='<div class="success">✅ Saved! '+n+' Age: '+age+'. Now finding Employers for you in '+l+'...</div>';
-findMatchesForSeeker(l,s);
-goWA('Hello JPS! JOB SEEKER:\nName: '+n+'\nPhone: '+p+'\nNIN: '+nin+'\nDOB: '+dob+' Age: '+age+'\nSub-county: '+l+'\nVillage: '+v+'\nYears lived: '+y+'\nSkill: '+s+'\nChairperson: '+ch+' Phone: '+chp);
+function checkAdmin(){
+  if(document.getElementById('adminPass').value.trim().toUpperCase() === "JPS/D/001"){
+    document.getElementById('adminLogin').classList.add('hidden');
+    document.getElementById('adminContent').classList.remove('hidden');
+  } else { document.getElementById('adminMsg').innerText = "❌ Wrong Code! Only Director!"; }
+}
+function makeCode(prefix, count){
+  let n = String(count+1).padStart(3,'0');
+  return "JPS/"+prefix+"/"+n;
+}
+async function registerWorker(){
+  let name = document.getElementById('w_name').value;
+  let skill = document.getElementById('w_skill').value;
+  let {data:all} = await supabaseClient.from('workers').select('id');
+  let code = makeCode("W", all ? all.length : 0);
+  let data = {name:name, phone:document.getElementById('w_phone').value, nin:document.getElementById('w_nin').value, dob:document.getElementById('w_dob').value, age:document.getElementById('w_age').value, subcounty:document.getElementById('w_subcounty').value, village:document.getElementById('w_village').value, years_lived:document.getElementById('w_years').value, skill:skill, chairperson_name:document.getElementById('w_chair').value, chairperson_phone:document.getElementById('w_chairphone').value, code:code};
+  if(!name || !data.phone || !skill){ document.getElementById('w_msg').innerHTML="Please fill Name, Phone and Skill"; return; }
+  let {error} = await supabaseClient.from('workers').insert([data]);
+  if(error){ document.getElementById('w_msg').innerHTML="❌ Error: "+error.message; return; }
+  let {data:emps} = await supabaseClient.from('employers').select('*').ilike('need', skill);
+  if(emps && emps.length>0){
+    document.getElementById('w_msg').innerHTML = `<div class="codebox">Your Unique Number: ${code}<br><small>Keep it! Use it to Check Your Match!</small></div><br><div class="success">🎉 Congratulations ${name}! JPS Director has got for you a match. He will call you to go and work. Please wait for JPS to call you. You will pay an urgency fee of 10% on your first salary, paid once. Thank you! 📞<br><br>👉 Keep checking your match with your Unique Number!</div>`;
+  } else {
+    document.getElementById('w_msg').innerHTML = `<div class="codebox">Your Unique Number: ${code}<br><small>Keep it! Use it to Check Your Match!</small></div><br><div class="success">✅ Thank you ${name}! You are registered as ${skill}. JPS Director is searching for you a work. Keep checking your match with your Unique Number! JPS Director will call you when we get a match. Please wait!</div>`;
+  }
 }
 async function registerEmployer(){
-var n=document.getElementById('e_name').value, p=document.getElementById('e_phone').value, nin=document.getElementById('e_nin').value, dob=document.getElementById('e_dob').value, age=document.getElementById('e_age').value, l=document.getElementById('e_loc').value, v=document.getElementById('e_village').value, y=document.getElementById('e_years').value, need=document.getElementById('e_need').value, ch=document.getElementById('e_chair').value, chp=document.getElementById('e_chairphone').value, desc=document.getElementById('e_desc').value;
-if(!n||!p||!nin||!dob||!l||!v||!y||!need||!ch||!chp){alert('Please fill ALL fields!');return;}
-document.getElementById('e_msg').innerHTML='Saving to Supabase... Please wait...';
-var res = await supabaseClient.from('employers').insert([{name:n,phone:p,nin:nin,dob:dob,age:age,subcounty:l,village:v,years_lived:y,need:need,description:desc,chair_name:ch,chair_phone:chp}]);
-if(res.error){alert('Error: '+res.error.message); document.getElementById('e_msg').innerHTML=''; return;}
-document.getElementById('e_msg').innerHTML='<div class="success">✅ Saved! '+n+' Age: '+age+'. Now finding Workers for you in '+l+'...</div>';
-findMatchesForEmployer(l,need);
-goWA('Hello JPS! EMPLOYER:\nName: '+n+'\nPhone: '+p+'\nNIN: '+nin+'\nDOB: '+dob+' Age: '+age+'\nSub-county: '+l+'\nVillage: '+v+'\nYears lived: '+y+'\nNeed: '+need+'\nChairperson: '+ch+' Phone: '+chp);
+  let name = document.getElementById('e_name').value;
+  let need = document.getElementById('e_need').value;
+  let {data:all} = await supabaseClient.from('employers').select('id');
+  let code = makeCode("E", all ? all.length : 0);
+  let data = {name:name, phone:document.getElementById('e_phone').value, nin:document.getElementById('e_nin').value, dob:document.getElementById('e_dob').value, age:document.getElementById('e_age').value, subcounty:document.getElementById('e_subcounty').value, village:document.getElementById('e_village').value, years_lived:document.getElementById('e_years').value, need:need, chairperson_name:document.getElementById('e_chair').value, chairperson_phone:document.getElementById('e_chairphone').value, code:code};
+  if(!name || !data.phone || !need){ document.getElementById('e_msg').innerHTML="Please fill Name, Phone and Need"; return; }
+  let {error} = await supabaseClient.from('employers').insert([data]);
+  if(error){ document.getElementById('e_msg').innerHTML="❌ Error: "+error.message; return; }
+  let {data:workers} = await supabaseClient.from('workers').select('*').ilike('skill', need);
+  if(workers && workers.length>0){
+    document.getElementById('e_msg').innerHTML = `<div class="codebox">Your Unique Number: ${code}<br><small>Keep it! Use it to Check Your Match!</small></div><br><div class="success">🎉 Congratulations ${name}! JPS Director has got for you a match. He will call you. Please wait for JPS call. You will pay an urgency fee of 40% when you receive a worker. Thank you! 📞<br><br>👉 Keep checking your match with your Unique Number!</div>`;
+  } else {
+    document.getElementById('e_msg').innerHTML = `<div class="codebox">Your Unique Number: ${code}<br><small>Keep it! Use it to Check Your Match!</small></div><br><div class="success">✅ Thank you ${name}! You are registered - Need ${need}. JPS Director is searching for you a good trusted worker. Keep checking your match with your Unique Number! JPS Director will call you when we get a worker. Please wait!</div>`;
+  }
+}
+async function checkMyMatch(){
+  let code = document.getElementById('checkCode').value.trim().toUpperCase();
+  if(!code){ document.getElementById('checkMsg').innerHTML="Please enter your Unique Number e.g JPS/W/001"; return; }
+  document.getElementById('checkMsg').innerHTML="🔍 Checking...";
+  let {data:w} = await supabaseClient.from('workers').select('*').eq('code', code).maybeSingle();
+  if(w){
+    let {data:emps} = await supabaseClient.from('employers').select('*').ilike('need', w.skill);
+    if(emps && emps.length>0){
+      document.getElementById('checkMsg').innerHTML = `<div class="success">🎉 Congratulations ${w.name}! JPS Director has got for you a match. He will call you to go and work. Please wait for JPS to call you. You will pay an urgency fee of 10% on your first salary, paid once. Thank you! 📞</div>`;
+    } else {
+      document.getElementById('checkMsg').innerHTML = `<div class="success">⏳ Hello ${w.name}, No match yet. JPS Director is searching for you a work. Keep checking your match every day! JPS Director will call you when we get a match.</div>`;
+    }
+    return;
+  }
+  let {data:e} = await supabaseClient.from('employers').select('*').eq('code', code).maybeSingle();
+  if(e){
+    let {data:workers} = await supabaseClient.from('workers').select('*').ilike('skill', e.need);
+    if(workers && workers.length>0){
+      document.getElementById('checkMsg').innerHTML = `<div class="success">🎉 Congratulations ${e.name}! JPS Director has got for you a match. He will call you. Please wait for JPS call. You will pay an urgency fee of 40% when you receive a worker. Thank you! 📞</div>`;
+    } else {
+      document.getElementById('checkMsg').innerHTML = `<div class="success">⏳ Hello ${e.name}, No match yet. JPS Director is searching for you a good trusted worker. Keep checking your match every day! JPS Director will call you when we get a worker.</div>`;
+    }
+    return;
+  }
+  document.getElementById('checkMsg').innerHTML = "❌ No record found for "+code+". Please check your Unique Number and try again. Example: JPS/W/001";
 }
 async function postJob(){
-var t=document.getElementById('p_title').value, pay=document.getElementById('p_pay').value, loc=document.getElementById('p_loc').value, ph=document.getElementById('p_phone').value, d=document.getElementById('p_desc').value, v=document.getElementById('p_village').value;
-if(!t||!pay||!loc||!ph){alert('Fill Title, Salary, Sub-county, Phone');return;}
-var res = await supabaseClient.from('jobs').insert([{title:t,pay:pay,subcounty:loc,village:v,phone:ph,description:d}]);
-if(res.error){alert('Error: '+res.error.message);return;}
-document.getElementById('p_msg').innerHTML='<div class="success">✅ Job POSTED and saved!</div>';
-showTab('find',null); showJobs();
+  let data = {title:document.getElementById('j_title').value, subcounty:document.getElementById('j_subcounty').value, salary:document.getElementById('j_salary').value, description:document.getElementById('j_desc').value, phone:document.getElementById('j_phone').value};
+  let {error} = await supabaseClient.from('jobs').insert([data]);
+  document.getElementById('j_msg').innerText = error ? "❌ Error: "+error.message : "✅ Job Posted!";
 }
-async function showJobs(){
-var q=(document.getElementById('search').value||'').toLowerCase();
-var res = await supabaseClient.from('jobs').select('*').order('id',{ascending:false});
-var list = res.data || [];
-var html='';
-if(list.length==0) html='<p>No jobs yet in Supabase. Post one above!</p>';
-list.forEach(function(j){
-if(q && (j.title+' '+j.subcounty).toLowerCase().indexOf(q)==-1) return;
-html+='<div class="job"><b>'+j.title+'</b><br>💰 '+j.pay+'<br>📍 '+j.subcounty+' - '+(j.village||'')+'<br>'+(j.description||'')+'<br>📞 '+j.phone+'<br><br><button class="big" onclick="applyJob(\''+j.title+'\',\''+j.subcounty+'\')">APPLY</button></div>';
-});
-document.getElementById('jobs').innerHTML=html;
-}
-function applyJob(title,loc){
-var name=prompt('Your Name to Apply for: '+title); if(!name)return;
-var myphone=prompt('Your Phone:');
-alert('Thank you '+name+'! You applied for '+title);
-goWA('Hello JPS! I am '+name+', phone '+myphone+'. I want to APPLY for: '+title+' in '+loc);
-}
-async function findMatchesForSeeker(subcounty, skill){
-var res = await supabaseClient.from('employers').select('*').eq('subcounty',subcounty).eq('need',skill);
-var list=res.data||[];
-if(list.length==0){document.getElementById('s_msg').innerHTML+='<p>No Employer yet in '+subcounty+' for '+skill+'. We will call you when one comes!</p>';return;}
-var h='<h3>🔥 MATCHES FOR YOU!</h3>'; list.forEach(function(e){h+='<div class="match"><b>'+e.name+'</b> needs '+e.need+' in '+e.subcounty+'<br>📞 '+e.phone+'<br>Village: '+e.village+'<br><button class="big" onclick="goWA(\'Hello JPS! I want this Employer '+e.name+'\')">CONTACT THIS EMPLOYER</button></div>';});
-document.getElementById('s_msg').innerHTML+=h;
-}
-async function findMatchesForEmployer(subcounty, need){
-var res = await supabaseClient.from('workers').select('*').eq('subcounty',subcounty).eq('skill',need);
-var list=res.data||[];
-if(list.length==0){document.getElementById('e_msg').innerHTML+='<p>No Worker yet in '+subcounty+' for '+need+'. We will call you when one comes!</p>';return;}
-var h='<h3>🔥 WORKERS FOUND FOR YOU!</h3>'; list.forEach(function(w){h+='<div class="match"><b>'+w.name+'</b> - '+w.skill+' in '+w.subcounty+'<br>📞 '+w.phone+'<br>Village: '+w.village+' - Lived '+w.years_lived+' years<br>Age: '+w.age+'<br><button class="big" onclick="goWA(\'Hello JPS! I want Worker '+w.name+'\')">CONTACT THIS WORKER</button></div>';});
-document.getElementById('e_msg').innerHTML+=h;
+async function loadJobs(){
+  let {data} = await supabaseClient.from('jobs').select('*').order('id',{ascending:false});
+  let html = "";
+  if(!data || data.length==0) html="No jobs yet.";
+  else data.forEach(j=>{ html+=`<div class="card"><b>${j.title||''}</b><br>${j.subcounty||''} | ${j.salary||''}<br>${j.description||''}<br>📞 ${j.phone||''}</div>`; });
+  document.getElementById('jobsList').innerHTML = html;
 }
 async function loadMatches(){
-document.getElementById('matchList').innerHTML='Loading matches...';
-var w = await supabaseClient.from('workers').select('*');
-var e = await supabaseClient.from('employers').select('*');
-var workers=w.data||[], employers=e.data||[];
-var html='';
-employers.forEach(function(emp){
-workers.forEach(function(wk){
-if(wk.subcounty==emp.subcounty && wk.skill==emp.need){
-html+='<div class="match">🔥 MATCH! <b>'+wk.name+'</b> ('+wk.skill+', '+wk.subcounty+') ↔ <b>'+emp.name+'</b> needs '+emp.need+'<br>Worker: '+wk.phone+' | Employer: '+emp.phone+'</div>';
+  let {data:workers} = await supabaseClient.from('workers').select('*');
+  let {data:employers} = await supabaseClient.from('employers').select('*');
+  let html = ""; let found=0;
+  if(workers && employers){
+    workers.forEach(w=>{
+      employers.forEach(e=>{
+        if(w.skill && e.need && w.skill.trim().toLowerCase() === e.need.trim().toLowerCase()){
+          found++;
+          html+=`<div class="card match"><span class="badge">MATCH 🔥 ${w.skill}</span><br><br><b>👷 Worker:</b> ${w.name} (${w.code||''})<br>📞 ${w.phone}<br>📍 ${w.subcounty||''} - ${w.village||''}<br><br><b>🏢 Employer:</b> ${e.name} (${e.code||''})<br>📞 ${e.phone}<br>📍 ${e.subcounty||''} - ${e.village||''}<br><br><a href="tel:${w.phone}"><button class="btn">📞 CALL WORKER</button></a><br><a href="tel:${e.phone}"><button class="btn btn-orange">📞 CALL EMPLOYER</button></a></div>`;
+        }
+      });
+    });
+  }
+  if(found==0) html="No matches yet.";
+  document.getElementById('matchesList').innerHTML = html;
 }
-});
-});
-if(!html) html='<p>No matches yet. Register more Workers and Employers in same Sub-county!</p>';
-document.getElementById('matchList').innerHTML=html;
-}
-showJobs();
 </script>
 </body>
 </html>
