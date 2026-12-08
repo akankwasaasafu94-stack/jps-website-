@@ -1,0 +1,24 @@
+create table if not exists workers (
+id bigint generated always as identity primary key,
+code text, name text, phone text, nin text, dob text, age text,
+gender text, marital_status text, religion text, language text,
+subcounty text, village text, years_lived text, skill text,
+chairperson_name text, chairperson_phone text,
+is_employer text, need text
+);
+create table if not exists employers (
+id bigint generated always as identity primary key,
+code text, name text, phone text, nin text, dob text, age text,
+gender text, marital_status text, religion text, language text,
+subcounty text, village text, years_lived text, need text,
+chairperson_name text, chairperson_phone text
+);
+create table if not exists jobs (
+id bigint generated always as identity primary key,
+title text, subcounty text, salary text, description text,
+gender_needed text, religion_needed text, status_needed text,
+language_needed text, phone text, nin text
+);
+alter table workers disable row level security;
+alter table employers disable row level security;
+alter table jobs disable row level security;
