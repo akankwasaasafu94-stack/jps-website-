@@ -1,95 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JOB PROBLEM SOLUTION LTD - JPS | Kisiita, Kakumiro</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPS APP - JOB PROBLEM SOLUTION LTD</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;text-transform:uppercase;font-weight:bold}
 body{background:#f2f6ff;color:#111}
 header{background:#0b3d91;color:#fff;text-align:center;padding:20px 12px}
-header img{width:120px;height:120px;border-radius:50%;background:#fff;object-fit:cover;border:4px solid #ff8c00}
-header h1{font-size:26px;margin:10px 0 4px}
-header p{font-size:14px;line-height:1.5}
-.btn{display:inline-block;background:#ff8c00;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:bold;margin:8px 5px}
-.btn-green{background:#25D366}
-.wrap{max-width:900px;margin:auto;padding:14px}
+header h1{font-size:28px} header p{font-size:15px;line-height:1.6}
+.btn{display:inline-block;background:#ff8c00;color:#fff;padding:13px 22px;border-radius:30px;text-decoration:none;margin:8px 5px;font-size:16px}
+.btn-green{background:#25D366}.wrap{max-width:900px;margin:auto;padding:14px}
 .card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.card img{width:100%;border-radius:12px}
-.card h2{color:#0b3d91;margin:10px 0 6px}
-.card p{line-height:1.6;font-size:15px}
-.director{display:flex;gap:14px;align-items:center}
-.director img{width:110px;height:130px;object-fit:cover;border-radius:12px;border:3px solid #0b3d91}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.director{flex-direction:column;text-align:center}}
-footer{background:#0b3d91;color:#fff;text-align:center;padding:18px;font-size:14px;line-height:1.6}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-th,td{border:1px solid #ddd;padding:8px;text-align:center} th{background:#0b3d91;color:#fff}
-</style>
-</head>
+.card h2{color:#0b3d91;margin:10px 0;font-size:22px}
+input{width:100%;padding:14px;margin:8px 0;border:2px solid #0b3d91;border-radius:10px;font-size:16px;text-transform:uppercase;font-weight:bold}
+.worker{border:2px solid #ddd;border-radius:14px;padding:14px;margin:10px 0;position:relative}
+.worker.archived{opacity:.5;background:#eee}
+.dots{position:absolute;top:8px;right:10px;font-size:28px;cursor:pointer;background:#eee;border-radius:50%;width:38px;height:38px;text-align:center;line-height:38px}
+.menu{display:none;position:absolute;top:48px;right:10px;background:#fff;border:2px solid #111;border-radius:10px;z-index:10;width:250px}
+.menu button{display:block;width:100%;padding:13px;border:none;border-bottom:1px solid #ddd;background:none;font-weight:bold;font-size:15px;cursor:pointer;text-align:left}
+.private{display:none;background:#fff3cd;padding:12px;border-radius:10px;margin-top:10px;border:2px solid #ff8c00}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:13px;margin-left:8px}
+.approved{background:#25D366;color:#fff}.pending{background:#ff8c00;color:#fff}.rejected{background:red;color:#fff}
+footer{background:#0b3d91;color:#fff;text-align:center;padding:18px}
+</style></head>
 <body>
-<header>
-<img src="IMG-20261130-WA8863.jpg" alt="JPS Logo">
-<h1>JOB PROBLEM SOLUTION LTD (JPS)</h1>
-<p><b>We Connect Trusted Workers To Employers</b><br>
-KISIITA TOWN COUNCIL, BUGANGAIZI EAST<br>
-KAKUMIRO DISTRICT, BUNYORO, WESTERN UGANDA</p>
-<a class="btn" href="tel:+256788855081">📞 Call +256788855081</a>
-<a class="btn btn-green" href="https://wa.me/256788855081">💬 WhatsApp Us</a>
-<br><a class="btn" href="tel:+256753030708">📞 Call +256753030708</a>
-</header>
+<header><h1>JOB PROBLEM SOLUTION LTD (JPS)</h1><p>WE CONNECT TRUSTED WORKERS TO EMPLOYERS<br>KISIITA TOWN COUNCIL, BUGANGAIZI EAST, KAKUMIRO DISTRICT<br>BUNYORO, WESTERN UGANDA</p>
+<a class="btn" href="tel:+256788855081">📞 CALL +256788855081</a>
+<a class="btn btn-green" href="https://wa.me/256788855081">💬 WHATSAPP US</a><br>
+<button class="btn" onclick="directorLogin()">🔑 DIRECTOR LOGIN</button>
+<p style="margin-top:10px">🔒 PRIVATE • ONLY DIRECTOR SEES DETAILS</p></header>
 <div class="wrap">
-<div class="card director">
-<img src="1796588841276.jpg" alt="Director">
-<div>
-<h2>Meet Our Director</h2>
-<p><b>AKANKWASA ASAFU</b><br><b>JPS DIRECTOR</b><br>
-Kisiita Town Council, Bugangaizi East, Kakumiro District, Bunyoro, Western Uganda.<br>
-<b>Call / WhatsApp:</b> +256788855081 / +256753030708</p>
+
+<div class="card"><h2>📝 JOB SEEKER REGISTRATION - FREE</h2>
+<input id="wName" placeholder="FULL NAME"><input id="wSkill" placeholder="SKILL - E.G SHOP ATTENDANT, DRIVER"><input id="wLoc" placeholder="LOCATION - E.G KISIITA">
+<input id="wNin" placeholder="NIN - PRIVATE - ONLY DIRECTOR SEES"><input id="wPhone" placeholder="PHONE - PRIVATE - ONLY DIRECTOR SEES"><input id="wGuard" placeholder="GUARDIAN NAME + PHONE - PRIVATE">
+<button class="btn btn-green" onclick="addWorker()">✅ REGISTER FREE</button><p>YOUR NIN + PHONE ARE PRIVATE!</p></div>
+
+<div class="card"><h2>👥 ALL REGISTERED WORKERS</h2><p>PUBLIC SEES ONLY NAME + SKILL + LOCATION</p><div id="list"></div></div>
+
+<div class="card"><h2>💼 EMPLOYER - POST A JOB - FREE</h2>
+<input id="jTitle" placeholder="JOB TITLE - E.G SHOP ATTENDANT NEEDED"><input id="jLoc" placeholder="LOCATION - E.G KISIITA"><input id="jSalary" placeholder="SALARY - E.G 200,000">
+<input id="jName" placeholder="EMPLOYER NAME - PRIVATE"><input id="jPhone" placeholder="EMPLOYER PHONE - PRIVATE - ONLY DIRECTOR SEES">
+<button class="btn btn-green" onclick="addJob()">✅ POST JOB FREE</button></div>
+
+<div class="card"><h2>💼 ALL JOBS AVAILABLE</h2><div id="jobList"></div></div>
+
+<div class="card"><h2>💰 AGENCY FEE - EMPLOYER 40% | WORKER 10% | TOTAL 50%</h2><p>EXAMPLE: SALARY 200,000 → EMPLOYER 80,000 + WORKER 20,000 = 100,000</p></div>
+<div class="card" style="text-align:center"><h2>📝 NEED A WORKER? OR NEED A JOB?</h2><a class="btn" href="tel:+256788855081">📞 +256788855081</a><a class="btn btn-green" href="https://wa.me/256788855081">💬 WHATSAPP</a></div>
 </div>
-</div>
-<div class="card">
-<h2>🔥 Workers Available NOW!</h2>
-<p>Shop Attendants, Shop Workers, Drivers, Builders, Maids, Shamba Boys, Security & More.<br>Trusted • Honest • Hardworking • Verified</p>
-</div>
-<div class="grid">
-<div class="card"><img src="IMG-20261203-WA6492.jpg"><h2>Shop Attendants Available</h2><p>Trusted, Honest, Hardworking. Ready to start today!</p></div>
-<div class="card"><img src="IMG-20261204-WA6008.jpg"><h2>Shop Worker - Ready Today!</h2><p>Good Customer Care, Can Handle Sales & Stock.</p></div>
-</div>
-<div class="card">
-<img src="IMG-20261129-WA3958.jpg">
-<h2>👔 Our Official JPS Uniform</h2>
-<p>Our workers come smart, clean and professional. You will know them by the JPS uniform.</p>
-</div>
-<div class="card">
-<h2>💰 Agency Fee Schedule - Payable ONCE a month after worker starts work</h2>
-<p><b>Employer Pays: 40% of Monthly Salary | Worker Pays: 10% | Total: 50%</b></p>
-<table>
-<tr><th>Monthly Salary (UGX)</th><th>Employer 40%</th><th>Worker 10%</th><th>Total 50%</th></tr>
-<tr><td>50,000 - 100,000</td><td>20,000 - 40,000</td><td>5,000 - 10,000</td><td>25,000 - 50,000</td></tr>
-<tr><td>100,000 - 150,000</td><td>40,000 - 60,000</td><td>10,000 - 15,000</td><td>50,000 - 75,000</td></tr>
-<tr><td>150,000 - 200,000</td><td>60,000 - 80,000</td><td>15,000 - 20,000</td><td>75,000 - 100,000</td></tr>
-<tr><td>200,000 - 250,000</td><td>80,000 - 100,000</td><td>20,000 - 25,000</td><td>100,000 - 125,000</td></tr>
-<tr><td>250,000 - 300,000</td><td>100,000 - 120,000</td><td>25,000 - 30,000</td><td>125,000 - 150,000</td></tr>
-<tr><td>300,000 - 500,000</td><td>120,000 - 200,000</td><td>30,000 - 50,000</td><td>150,000 - 250,000</td></tr>
-</table>
-<img src="Screenshot_20261205_124105_WhatsApp.jpg" style="margin-top:12px">
-<p>Example: Salary UGX 200,000 → Employer UGX 80,000 + Worker UGX 20,000 = UGX 100,000</p>
-</div>
-<div class="card" style="text-align:center">
-<h2>📝 Need a Worker? Or Need a Job?</h2>
-<p>Call / WhatsApp NOW - First come, first served!</p>
-<a class="btn" href="tel:+256788855081">📞 +256788855081</a>
-<a class="btn btn-green" href="https://wa.me/256788855081">💬 WhatsApp +256788855081</a><br>
-<a class="btn" href="tel:+256753030708">📞 +256753030708</a>
-</div>
-</div>
-<footer>
-<b>JOB PROBLEM SOLUTION LTD - JPS</b><br>
-KISIITA TOWN COUNCIL, BUGANGAIZI EAST, KAKUMIRO DISTRICT<br>
-BUNYORO, WESTERN UGANDA<br>
-Director: AKANKWASA ASAFU | +256788855081 / +256753030708<br>
-© 2026 JPS - Connecting Workers To Employers
-</footer>
-</body>
-</html>
+<footer><b>JPS - KISIITA, KAKUMIRO</b><br>DIRECTOR: AKANKWASA ASAFU | +256788855081 / +256753030708<br>© 2026 JPS</footer>
+<script>
+let workers=JSON.parse(localStorage.getItem('jps_workers')||'[]');
+let jobs=JSON.parse(localStorage.getItem('jps_jobs')||'[]');
+let isDirector=localStorage.getItem('jps_director')==='yes';
+function directorLogin(){let p=prompt('ENTER DIRECTOR PASSWORD');if(p==='JPS-DIRECTOR-2026'){isDirector=true;localStorage.setItem('jps_director','yes');alert('WELCOME DIRECTOR! NOW YOU CAN SEE 3-DOTS MENU!');show();showJobs();}else{alert('WRONG PASSWORD!');}}
+function addWorker(){let n=document.getElementById('wName').value.trim(),s=document.getElementById('wSkill').value.trim(),l=document.getElementById('wLoc').value.trim(),nin=document.getElementById('wNin').value.trim(),ph=document.getElementById('wPhone').value.trim(),g=document.getElementById('wGuard').value.trim();if(!n||!s){alert('FILL NAME + SKILL!');return;}workers.push({n,s,l,nin,ph,g,status:'PENDING',arch:false,showPrivate:false});localStorage.setItem('jps_workers',JSON.stringify(workers));alert('REGISTERED!');show();}
+function saveW(){localStorage.setItem('jps_workers',JSON.stringify(workers));show();}
+function show(){let h='';if(workers.length===0)h='<p>NO WORKERS YET - BE THE FIRST!</p>';workers.forEach((w,i)=>{let badge=w.status==='APPROVED'?'<span class="badge approved">✅ APPROVED</span>':w.status==='REJECTED'?'<span class="badge rejected">❌ REJECTED</span>':'<span class="badge pending">⏳ PENDING</span>';h+=`<div class="worker ${w.arch?'archived':''}"><b>${w.n} - ${w.s}</b>${badge}<br>LOCATION: ${w.l||''}${w.arch?' - 📦 ARCHIVED':''}<br>`;if(isDirector){h+=`<div class="dots" onclick="toggleMenu(${i})">⋮</div><div class="menu" id="m${i}"><button onclick="viewPrivate(${i})">1. 👁️ VIEW PRIVATE DETAILS</button><button onclick="editWorker(${i})">2. ✏️ EDIT WORKER</button><button onclick="callWorker(${i})">3. 📞 CALL WORKER</button><button onclick="waWorker(${i})">4. 💬 WHATSAPP WORKER</button><button onclick="archiveWorker(${i})">5. 📦 ${w.arch?'UN-ARCHIVE':'ARCHIVE'}</button><button onclick="approveWorker(${i})">6. ✅ APPROVE / ❌ REJECT</button><button onclick="delWorker(${i})" style="color:red">🗑️ DELETE</button></div>`;if(w.showPrivate){h+=`<div class="private" style="display:block">🔒 PRIVATE - DIRECTOR ONLY<br>NIN: ${w.nin||''}<br>PHONE: ${w.ph||''}<br>GUARDIAN: ${w.g||''}</div>`;}}else{h+=`<p>🔒 NIN + PHONE HIDDEN</p>`;}h+='</div>';});document.getElementById('list').innerHTML=h;}
+function toggleMenu(i){let m=document.getElementById('m'+i);m.style.display=m.style.display==='block'?'none':'block';}
+function viewPrivate(i){workers[i].showPrivate=!workers[i].showPrivate;saveW();}
+function editWorker(i){let w=workers[i];let n=prompt('EDIT NAME',w.n);if(n)w.n=n;let s=prompt('EDIT SKILL',w.s);if(s)w.s=s;let ph=prompt('EDIT PHONE',w.ph);if(ph!==null)w.ph=ph;saveW();}
+function callWorker(i){window.location.href='tel:'+workers[i].ph;}
+function waWorker(i){let ph=workers[i].ph.replace(/^0/,'');window.open('https://wa.me/256'+ph,'_blank');}
+function archiveWorker(i){workers[i].arch=!workers[i].arch;saveW();}
+function approveWorker(i){let a=confirm('APPROVE THIS WORKER? OK = APPROVE, CANCEL = REJECT');workers[i].status=a?'APPROVED':'REJECTED';saveW();}
+function delWorker(i){if(confirm('DIRECTOR - DELETE THIS WORKER?')){workers.splice(i,1);saveW();}}
+
+function addJob(){let t=document.getElementById('jTitle').value.trim(),l=document.getElementById('jLoc').value.trim(),s=document.getElementById('jSalary').value.trim(),n=document.getElementById('jName').value.trim(),p=document.getElementById('jPhone').value.trim();if(!t){alert('FILL JOB TITLE!');return;}jobs.push({t,l,s,n,p,status:'PENDING',arch:false,showPrivate:false});localStorage.setItem('jps_jobs',JSON.stringify(jobs));alert('JOB POSTED!');showJobs();}
+function saveJobs(){localStorage.setItem('jps_jobs',JSON.stringify(jobs));showJobs();}
+function showJobs(){let h='';if(jobs.length===0)h='<p>NO JOBS YET!</p>';jobs.forEach((j,i)=>{let badge=j.status==='APPROVED'?'<span class="badge approved">✅ APPROVED</span>':j.status==='REJECTED'?'<span class="badge rejected">❌ REJECTED</span>':'<span class="badge pending">⏳ PENDING</span>';h+=`<div class="worker ${j.arch?'archived':''}"><b>${j.t}</b>${badge}<br>LOCATION: ${j.l||''} | SALARY: ${j.s||''}${j.arch?' - 📦 ARCHIVED':''}<br>`;if(isDirector){h+=`<div class="dots" onclick="toggleJobMenu(${i})">⋮</div><div class="menu" id="jm${i}"><button onclick="viewJobPrivate(${i})">1. 👁️ VIEW PRIVATE DETAILS</button><button onclick="editJob(${i})">2. ✏️ EDIT JOB</button><button onclick="callEmployer(${i})">3. 📞 CALL EMPLOYER</button><button onclick="waEmployer(${i})">4. 💬 WHATSAPP EMPLOYER</button><button onclick="archiveJob(${i})">5. 📦 ${j.arch?'UN-ARCHIVE':'ARCHIVE'}</button><button onclick="approveJob(${i})">6. ✅ APPROVE / ❌ REJECT</button><button onclick="delJob(${i})" style="color:red">🗑️ DELETE</button></div>`;if(j.showPrivate){h+=`<div class="private" style="display:block">🔒 PRIVATE - DIRECTOR ONLY<br>EMPLOYER: ${j.n||''}<br>PHONE: ${j.p||''}</div>`;}}else{h+=`<p>🔒 EMPLOYER PHONE HIDDEN</p>`;}h+='</div>';});document.getElementById('jobList').innerHTML=h;}
+function toggleJobMenu(i){let m=document.getElementById('jm'+i);m.style.display=m.style.display==='block'?'none':'block';}
+function viewJobPrivate(i){jobs[i].showPrivate=!jobs[i].showPrivate;saveJobs();}
+function editJob(i){let j=jobs[i];let t=prompt('EDIT JOB TITLE',j.t);if(t)j.t=t;let p=prompt('EDIT EMPLOYER PHONE',j.p);if(p!==null)j.p=p;saveJobs();}
+function callEmployer(i){window.location.href='tel:'+jobs[i].p;}
+function waEmployer(i){let ph=jobs[i].p.replace(/^0/,'');window.open('https://wa.me/256'+ph,'_blank');}
+function archiveJob(i){jobs[i].arch=!jobs[i].arch;saveJobs();}
+function approveJob(i){let a=confirm('APPROVE THIS JOB? OK = APPROVE, CANCEL = REJECT');jobs[i].status=a?'APPROVED':'REJECTED';saveJobs();}
+function delJob(i){if(confirm('DIRECTOR - DELETE THIS JOB?')){jobs.splice(i,1);saveJobs();}}
+show();showJobs();
+</script></body></html>
