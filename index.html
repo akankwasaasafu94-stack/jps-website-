@@ -1,15 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JPS - JOB PROBLEM SOLUTION</title>
-<meta name="theme-color" content="#0b5e2e">
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JPS - Job Placement System</title>
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #eef7ee; color: #111; }
-  
-  /* PUBLIC HEADER & TABS */
-  header.main-header { background: linear-gradient(135deg, #0b5e2e, #128a43); color: #fff; padding: 16px 10px; text-align: center; border-radius: 0 0 20px 20px; }
-  header.main-header img { width: 84px; height: 84px; border-radius: 50%; background: #fff; border: 3px solid #ffd700; object-fit: cover; }
-  .badge { display: inline-block;... Read more
+body{font-family:Arial;margin:0;background:#f2f2f2} header{background:#0b5e2e;color:#fff;padding:12px;text-align:center} header img{width:90px;height:90px;border-radius:50%;background:#fff}
+.tabs{display:flex;background:#fff;overflow-x:auto} .tabs button{flex:1;padding:12px;border:0;background:#fff;font-weight:bold;white-space:nowrap} .tabs button.active{background:#0b5e2e;color:#fff}
+.card{background:#fff;margin:10px;padding:12px;border-radius:10px} label{font-weight:bold;font-size:14px} input,select,textarea{width:100%;padding:11px;margin:5px 0 10px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box} button.btn{width:100%;padding:13px;background:#0b5e2e;color:#fff;border:0;border-radius:8px;font-weight:bold}
+.red-box{border:3px solid red!important;background:#ffe6e6!important} .err-msg{color:red;font-weight:bold;font-size:13px;display:none;margin:-8px 0 10px 0} .job{background:#eef7f0;padding:10px;border-radius:8px;margin:8px 0} .terms{font-size:13px;background:#fff8e1;padding:10px;border-radius:8px}
+</style></head>
+<body>
+<header><img src="logo.png" onerror="this.src='IMG-20261130-WA8863.jpg'"><h2>JPS - Job Placement System</h2><p>Terms & Privacy: Your NIN, Phone, Village are PRIVATE. Only Director sees match details. Others see only "You have a match".</p></header>
+<div class="tabs">
+<button onclick="show('seeker',this)" class="active">Job Seeker</button>
+<button onclick="show('employer',this)">Employer</button>
+<button onclick="show('check',this)">Check My Match</button>
+<button onclick="show('postjob',this)">Post a Job</button>
+<button onclick="show('director',this)">Director Only</button>
+</div>
+<div id="seeker" class="card"><h3>Job Seeker Registration</h3><form id="seekerForm">
+<label>Full Name *</label><input id="s_name" placeholder="Full Name"><div class="err-msg" id="err-s_name">⚠️ Fill Name!</div>
+<label>Phone *</label><input id="s_phone" placeholder="Phone"><div class="err-msg" id="err-s_phone">⚠️ Fill correct Phone!</div>
+<label>NIN *</label><input id="s_nin" placeholder="NIN"><div class="err-msg" id="err-s_nin">⚠️ Fill NIN!</div>
+<label>Date of Birth *</label><input id="s_dob" type="date"><div class="err-msg" id="err-s_dob">⚠️ Fill DOB!</div>
+<label>Age *</label><input id="s_age" placeholder="Age"><div class="err-msg" id="err-s_age">⚠️ Fill Age!</div>
+<label>Gender *</label><select id="s_gender"><option value="">Select Gender</option><option>Male</option><option>Female</option></select><div class="err-msg" id="err-s_gender">⚠️ Select Gender!</div>
+<label>Marital Status *</label><select id="s_marital"><option value="">Select Status</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select><div class="err-msg" id="err-s_marital">⚠️ Select Marital!</div>
+<label>Religion *</label><select id="s_religion"><option value="">Select Religion</option><option>Christian</option><option>Muslim</option><option>Catholic</option><option>Orthodox</option><option>Other</option></select><div class="err-msg" id="err-s_religion">⚠️ Select Religion!</div>
+<label>Language *</label><select id="s_language"><option value="">Select Language</option><option>English</option><option>Luganda</option><option>Runyankole</option><option>Other</option></select><div class="err-msg" id="err-s_language">⚠️ Select Language!</div>
+<label>Sub-county *</label><input id="s_subcounty" placeholder="Sub-county"><div class="err-msg" id="err-s_subcounty">⚠️ Fill Sub-county!</div>
+<label>Village *</label><input id="s_village" placeholder="Village"><div class="err-msg" id="err-s_village">⚠️ Fill Village!</div>
+<label>Years lived *</label><input id="s_years" placeholder="Years lived"><div class="err-msg" id="err-s_years">⚠️ Fill Years!</div>
+<label>Select Skill *</label><select id="s_skill"><option value="">Select Skill</option><option>Maid</option><option>Shamba Boy</option><option>Shop Attendant</option><option>Driver</option><option>Cook</option><option>Security</option><option>Babysitter</option></select><div class="err-msg" id="err-s_skill">⚠️ Select Skill!</div>
+<label>LC1 Chairperson Name *</label><input id="s_chair_name" placeholder="Chairperson Name"><div class="err-msg" id="err-s_chair_name">⚠️ Fill Chairperson Name!</div>
+<label>Chairperson Phone *</label><input id="s_chair_phone" placeholder="Chairperson Phone"><div class="err-msg" id="err-s_chair_phone">⚠️ Fill Chairperson Phone!</div>
+<div class="terms"><input type="checkbox" id="s_terms" style="width:auto"> I agree to Terms & Conditions and Privacy Policy - My details are private, only Director sees match details.</div><div class="err-msg" id="err-s_terms">⚠️ You MUST tick Terms!</div>
+<button class="btn" type="submit">REGISTER AS WORKER</button><p id="s_msg" style="font-weight:bold"></p>
+</form></div>
+<div id="employer" class="card" style="display:none"><h3>Employer Registration</h3><form id="employerForm">
+<label>Full Name *</label><input id="e_name" placeholder="Full Name"><div class="err-msg" id="err-e_name">⚠️ Fill Name!</div>
+<label>Phone *</label><input id="e_phone" placeholder="Phone"><div class="err-msg" id="err-e_phone">⚠️ Fill Phone!</div>
+<label>NIN *</label><input id="e_nin" placeholder="NIN"><div class="err-msg" id="err-e_nin">⚠️ Fill NIN!</div>
+<label>Date of Birth *</label><input id="e_dob" type="date"><div class="err-msg" id="err-e_dob">⚠️ Fill DOB!</div>
+<label>Age *</label><input id="e_age" placeholder="Age"><div class="err-msg" id="err-e_age">⚠️ Fill Age!</div>
+<label>Gender *</label><select id="e_gender"><option value="">Select Gender</option><option>Male</option><option>Female</option></select><div class="err-msg" id="err-e_gender">⚠️ Select Gender!</div>
+<label>Marital Status *</label><select id="e_marital"><option value="">Select Status</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select><div class="err-msg" id="err-e_marital">⚠️ Select Marital!</div>
+<label>Religion *</label><select id="e_religion"><option value="">Select Religion</option><option>Christian</option><option>Muslim</option><option>Catholic</option><option>Orthodox</option><option>Other</option></select><div class="err-msg" id="err-e_religion">⚠️ Select Religion!</div>
+<label>Language *</label><select id="e_language"><option value="">Select Language</option><option>English</option><option>Luganda</option><option>Runyankole</option><option>Other</option></select><div class="err-msg" id="err-e_language">⚠️ Select Language!</div>
+<label>Sub-county *</label><input id="e_subcounty" placeholder="Sub-county"><div class="err-msg" id="err-e_subcounty">⚠️ Fill Sub-county!</div>
+<label>Village *</label><input id="e_village" placeholder="Village"><div class="err-msg" id="err-e_village">⚠️ Fill Village!</div>
+<label>Years lived *</label><input id="e_years" placeholder="Years lived"><div class="err-msg" id="err-e_years">⚠️ Fill Years!</div>
+<label>What Worker Do You Need? *</label><select id="e_need"><option value="">Select Need</option><option>Maid</option><option>Shamba Boy</option><option>Shop Attendant</option><option>Driver</option><option>Cook</option><option>Security</option><option>Babysitter</option></select><div class="err-msg" id="err-e_need">⚠️ Select Need!</div>
+<label>LC1 Chairperson Name *</label><input id="e_chair_name" placeholder="Chairperson Name"><div class="err-msg" id="err-e_chair_name">⚠️ Fill Chairperson Name!</div>
+<label>Chairperson Phone *</label><input id="e_chair_phone" placeholder="Chairperson Phone"><div class="err-msg" id="err-e_chair_phone">⚠️ Fill Chairperson Phone!</div>
+<div class="terms"><input type="checkbox" id="e_terms" style="width:auto"> I agree to Terms & Conditions and Privacy Policy.</div><div class="err-msg" id="err-e_terms">⚠️ You MUST tick Terms!</div>
+<button class="btn" type="submit">REGISTER AS EMPLOYER</button><p id="e_msg" style="font-weight:bold"></p>
+</form></div>
+<div id="check" class="card" style="display:none"><h3>Check My Match - Enter Your CODE</h3><p>Enter your code e.g JPS/W/00001 or JPS/E/00001. You will know IF you have match, but NOT who / where / phone.</p><input id="check_code" placeholder="e.g JPS/W/00001"><button class="btn" onclick="checkMyMatch()">CHECK MATCH</button><div id="checkResult" style="font-weight:bold;margin-top:10px"></div></div>
+<div id="postjob" class="card" style="display:none"><h3>Post a Job</h3><form id="jobForm">
+<label>Job Title *</label><input id="j_title" placeholder="e.g Shop Attendant"><div class="err-msg" id="err-j_title">⚠️ Fill Title!</div>
+<label>Sub-county *</label><input id="j_subcounty" placeholder="Sub-county"><div class="err-msg" id="err-j_subcounty">⚠️ Fill Sub-county!</div>
+<label>Salary *</label><input id="j_salary" placeholder="Salary"><div class="err-msg" id="err-j_salary">⚠️ Fill Salary!</div>
+<label>Description *</label><input id="j_desc" placeholder="Description"><div class="err-msg" id="err-j_desc">⚠️ Fill Description!</div>
+<label>Gender You Want *</label><select id="j_gender"><option value="">Select Gender</option><option>Male</option><option>Female</option><option>Any</option></select><div class="err-msg" id="err-j_gender">⚠️ Select Gender!</div>
+<label>Religion You Want *</label><select id="j_religion"><option value="">Select Religion</option><option>Christian</option><option>Muslim</option><option>Catholic</option><option>Orthodox</option><option>Any</option></select><div class="err-msg" id="err-j_religion">⚠️ Select Religion!</div>
+<label>Status You Want *</label><select id="j_status"><option value="">Select Status</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option><option>Any</option></select><div class="err-msg" id="err-j_status">⚠️ Select Status!</div>
+<label>Language You Want *</label><select id="j_language"><option value="">Select Language</option><option>English</option><option>Luganda</option><option>Runyankole</option><option>Any</option></select><div class="err-msg" id="err-j_language">⚠️ Select Language!</div>
+<label>Phone *</label><input id="j_phone" placeholder="Phone"><div class="err-msg" id="err-j_phone">⚠️ Fill Phone!</div>
+<button class="btn" type="submit">POST JOB</button><p id="j_msg"></p>
+</form></div>
+<div id="director" class="card" style="display:none"><h3>Director Only - See Full Match</h3><p>Only Director can see full details.</p><input type="password" id="d_code" placeholder="Enter Director Code"><button class="btn" onclick="directorView()">SEE ALL MATCHES</button><div id="dResult"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://oamvmcmssbnhvwussupf.supabase.co";
+const SUPABASE_KEY="PUT_YOUR_OLD_KEY_HERE";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function show(id,btn){['seeker','employer','check','postjob','director'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function checkAll(ids, termsId){
+  let first=null, ok=true;
+  ids.forEach(id=>{
+    let el=document.getElementById(id), err=document.getElementById('err-'+id);
+    let v=el.value.trim(); let bad=(v==='');
+    if(id.includes('phone') && v.length<10) bad=true;
+    if(bad){el.classList.add('red-box'); if(err) err.style.display='block'; ok=false; if(!first) first=el;}
+    else{el.classList.remove('red-box'); if(err) err.style.display='none';}
+  });
+  let t=document.getElementById(termsId); let terr=document.getElementById('err-'+termsId);
+  if(!t.checked){t.parentElement.style.border='3px solid red'; terr.style.display='block'; ok=false; if(!first) first=t;}
+  else{t.parentElement.style.border=''; terr.style.display='none';}
+  if(!ok){first.scrollIntoView({behavior:'smooth',block:'center'}); alert('Fill ALL RED boxes + Tick Terms!');}
+  return ok;
+}
+function makeCode(prefix,count){ let n=count+1; return 'JPS/'+prefix+'/'+String(n).padStart(5,'0'); }
+document.getElementById('seekerForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  let ids=['s_name','s_phone','s_nin','s_dob','s_age','s_gender','s_marital','s_religion','s_language','s_subcounty','s_village','s_years','s_skill','s_chair_name','s_chair_phone'];
+  if(!checkAll(ids,'s_terms')) return;
+  let {data:all}=await sb.from('workers').select('id');
+  let code=makeCode('W',(all||[]).length);
+  let {error}=await sb.from('workers').insert([{code:code,name:s_name.value,phone:s_phone.value,nin:s_nin.value,dob:s_dob.value,age:s_age.value,gender:s_gender.value,marital_status:s_marital.value,religion:s_religion.value,language:s_language.value,subcounty:s_subcounty.value,village:s_village.value,years_lived:s_years.value,skill:s_skill.value,chairperson_name:s_chair_name.value,chairperson_phone:s_chair_phone.value}]);
+  document.getElementById('s_msg').textContent=error? 'Error: '+error.message : '✅ Registered! YOUR CODE IS '+code+' - KEEP IT! Use it to check match!';
+});
+document.getElementById('employerForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  let ids=['e_name','e_phone','e_nin','e_dob','e_age','e_gender','e_marital','e_religion','e_language','e_subcounty','e_village','e_years','e_need','e_chair_name','e_chair_phone'];
+  if(!checkAll(ids,'e_terms')) return;
+  let {data:all}=await sb.from('employers').select('id');
+  let code=makeCode('E',(all||[]).length);
+  let {error}=await sb.from('employers').insert([{code:code,name:e_name.value,phone:e_phone.value,nin:e_nin.value,dob:e_dob.value,age:e_age.value,gender:e_gender.value,marital_status:e_marital.value,religion:e_religion.value,language:e_language.value,subcounty:e_subcounty.value,village:e_village.value,years_lived:e_years.value,need:e_need.value,chairperson_name:e_chair_name.value,chairperson_phone:e_chair_phone.value}]);
+  document.getElementById('e_msg').textContent=error? 'Error: '+error.message : '✅ Registered! YOUR CODE IS '+code+' - KEEP IT!';
+});
+document.getElementById('jobForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  let ids=['j_title','j_subcounty','j_salary','j_desc','j_gender','j_religion','j_status','j_language','j_phone'];
+  let ok=true, first=null;
+  ids.forEach(id=>{let el=document.getElementById(id), err=document.getElementById('err-'+id); if(el.value.trim()===''){el.classList.add('red-box'); err.style.display='block'; ok=false; if(!first) first=el;} else{el.classList.remove('red-box'); err.style.display='none';}});
+  if(!ok){first.scrollIntoView({behavior:'smooth'}); alert('Fill ALL RED boxes!'); return;}
+  let {error}=await sb.from('jobs').insert([{title:j_title.value,subcounty:j_subcounty.value,salary:j_salary.value,description:j_desc.value,gender_needed:j_gender.value,religion_needed:j_religion.value,status_needed:j_status.value,language_needed:j_language.value,phone:j_phone.value}]);
+  document.getElementById('j_msg').textContent=error? 'Error: '+error.message : '✅ Job Posted!';
+});
+async function checkMyMatch(){
+  let code=document.getElementById('check_code').value.trim().toUpperCase();
+  if(!code){alert('Fill your CODE!'); return;}
+  let res=document.getElementById('checkResult');
+  let {data:w}=await sb.from('workers').select('*').eq('code',code);
+  if(w && w.length>0){
+    let worker=w[0];
+    let {data:jobs}=await sb.from('jobs').select('*');
+    let m=(jobs||[]).filter(j=>j.title && worker.skill && j.title.toLowerCase().trim()===worker.skill.toLowerCase().trim());
+    if(m.length>0) res.innerHTML='✅ YES! You have got a MATCH! Director will call you soon! (We hide who/where/phone for privacy)';
+    else res.innerHTML='⏳ No match yet. Keep waiting. Director will call when match comes.';
+    return;
+  }
+  let {data:em}=await sb.from('employers').select('*').eq('code',code);
+  if(em && em.length>0){
+    let emp=em[0];
+    let {data:workers}=await sb.from('workers').select('*');
+    let m=(workers||[]).filter(x=>x.skill && emp.need && x.skill.toLowerCase().trim()===emp.need.toLowerCase().trim());
+    if(m.length>0) res.innerHTML='✅ YES! You have got a MATCH! Director will call you soon! (We hide who/where/phone)';
+    else res.innerHTML='⏳ No match yet. Keep waiting.';
+    return;
+  }
+  res.innerHTML='❌ Code not found. Check your code e.g JPS/W/00001';
+}
+async function directorView(){
+  let code=document.getElementById('d_code').value.trim().toUpperCase();
+  if(code!=='JPS/D/00001'){alert('Wrong Director Code! Only Director!'); return;}
+  let {data:jobs}=await sb.from('jobs').select('*');
+  let {data:workers}=await sb.from('workers').select('*');
+  let {data:emps}=await sb.from('employers').select('*');
+  let html='<h3>ALL MATCHES - DIRECTOR ONLY - JOB ONLY</h3>';
+  (jobs||[]).forEach(j=>{
+    let matched=(workers||[]).filter(w=>w.skill && j.title && w.skill.toLowerCase().trim()===j.title.toLowerCase().trim());
+    html+=`<div class="job"><b>JOB: ${j.title} - ${j.subcounty} - ${j.salary} - Phone: ${j.phone}</b><br>Matched Workers: ${matched.length}<br>${matched.map(m=>m.code+' | '+m.name+' | '+m.phone+' | '+m.village+' | Skill: '+m.skill).join('<br>')||'No match'}</div>`;
+  });
+  html+='<h3>Employers</h3>'+(emps||[]).map(e=>e.code+' | '+e.name+' | '+e.phone+' | Need: '+e.need).join('<br>');
+  document.getElementById('dResult').innerHTML=html;
+}
+</script></body></html>
