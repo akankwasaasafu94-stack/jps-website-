@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JPS - JOB PROBLEM SOLUTION</title>
 <style>
-body{font-family:Arial;margin:0;background:#f2f2f2;padding-bottom:90px} header{background:#0b5e2e;color:#fff;padding:12px;text-align:center} header img{width:90px;height:90px;border-radius:50%;background:#fff}
+body{font-family:Arial;margin:0;background:#f2f2f2;padding-bottom:135px} header{background:#0b5e2e;color:#fff;padding:12px;text-align:center} header img{width:90px;height:90px;border-radius:50%;background:#fff}
 header h2{font-weight:900 !important;text-transform:uppercase !important;font-size:24px;letter-spacing:1px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#fff;overflow-x:auto}
 .tabs button{flex:1 1 calc(50% - 8px);padding:12px;border:2px solid #0b5e2e;border-radius:10px;background:#eef7f0;color:#0b5e2e;font-weight:900 !important;text-transform:uppercase !important;white-space:nowrap;cursor:pointer}
@@ -17,7 +17,11 @@ header h2{font-weight:900 !important;text-transform:uppercase !important;font-si
 .card{background:#fff;margin:10px;padding:12px;border-radius:10px} .card h3{font-weight:900;text-transform:uppercase}
 label{font-weight:900 !important;font-size:14px;text-transform:uppercase !important} input,select,textarea{width:100%;padding:11px;margin:5px 0 10px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box} button.btn{width:100%;padding:13px;background:#0b5e2e;color:#fff;border:0;border-radius:8px;font-weight:900 !important;text-transform:uppercase !important}
 .red-box{border:3px solid red!important;background:#ffe6e6!important} .err-msg{color:red;font-weight:bold;font-size:13px;display:none;margin:-8px 0 10px 0} .job{background:#eef7f0;padding:10px;border-radius:8px;margin:8px 0} .terms{font-size:13px;background:#fff8e1;padding:10px;border-radius:8px}
-.site-footer{text-align:center;font-size:12px;font-weight:bold;color:#555;padding:12px 10px 6px}
+.jps-footer{text-align:center;padding:16px 12px 10px;line-height:1.45;font-size:12px;color:#6c7570;text-transform:uppercase}
+.jps-footer-title{font-weight:900;font-size:13px;color:#0b5e2e;margin-bottom:2px}
+.jps-footer-line{font-weight:700;margin:2px 0}
+.jps-footer-phones{font-weight:800;color:#4a524d;margin:3px 0}
+.jps-footer-tag{font-size:11px;letter-spacing:0.6px;color:#7d8580;margin-top:4px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 8px 12px;display:flex;gap:8px;box-shadow:0 -3px 15px rgba(0,0,0,.15);z-index:100;border-radius:20px 20px 0 0}
 .bottom-nav button{flex:1;padding:13px 4px;border:2px solid #0b5e2e;border-radius:12px;background:#eef2ee;font-weight:900 !important;text-transform:uppercase !important;font-size:13px;cursor:pointer;white-space:nowrap}
 .bottom-nav button:nth-child(1){background:#e6f4ea;color:#0b5e2e;border-color:#0b5e2e}
@@ -115,7 +119,13 @@ label{font-weight:900 !important;font-size:14px;text-transform:uppercase !import
 </div>
 </div>
 </div>
-<footer class="site-footer">&copy; 2026 JOB PROBLEM SOLUTION LIMITED. All rights reserved. Fully registered with URSB.</footer>
+<footer class="jps-footer">
+  <div class="jps-footer-title">&copy; 2026 JOB PROBLEM SOLUTION &ndash; JPS</div>
+  <div class="jps-footer-line">DIRECTOR: ASAFU AKANKWASA &bull; URSB REGISTERED</div>
+  <div class="jps-footer-line">KISIITA TOWN COUNCIL, KAKUMIRO DISTRICT, UGANDA</div>
+  <div class="jps-footer-phones">&#128222; +256 788 855 081 / +256 753 030 708</div>
+  <div class="jps-footer-tag">STRONG &bull; PRIVATE &bull; PROFESSIONAL MATCHING SYSTEM</div>
+</footer>
 <div class="bottom-nav">
 <button id="bn-seeker" onclick="show('seeker',this);syncBottom('seeker')" class="active">SEEKER</button>
 <button id="bn-postjob" onclick="show('postjob',this);syncBottom('postjob')">POST JOB</button>
