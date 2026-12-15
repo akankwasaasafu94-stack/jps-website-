@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JPS - JOURNEY PROBLEM SUPPORT</title>
+<title>JPS - JOB PROBLEM SOLUTION</title>
 <meta name="theme-color" content="#0b5e2e">
 <style>
   :root {
@@ -308,6 +308,34 @@
     box-shadow: 0 20px 40px rgba(0,0,0,0.4);
   }
 
+  .dir-date-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #0e1612;
+    border: 1px solid #1f352a;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    color: #a7f3d0;
+  }
+  .dir-date-banner strong {
+    color: #ffffff;
+    font-weight: 800;
+  }
+  .dir-time-badge {
+    background: var(--dir-green-dim);
+    color: var(--dir-green);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
   .dir-login-box {
     max-width: 380px;
     margin: 0 auto;
@@ -503,6 +531,7 @@
     padding-bottom: 12px;
     border-bottom: 1px solid var(--dir-border);
     gap: 10px;
+    flex-wrap: wrap;
   }
   .dir-subview-header h3 { margin: 0; font-size: 17px; color: #fff; }
   .dir-back-btn {
@@ -1185,6 +1214,12 @@
         </div>
       </div>
 
+      <!-- LIVE DAY, DATE, MONTH, YEAR & EAT TIME BAR -->
+      <div class="dir-date-banner" aria-label="Current Day, Date, Month, Year and Time">
+        <div>📅 <strong id="dirFullDate">Loading day, date, month, year...</strong></div>
+        <span class="dir-time-badge" id="dirLiveTime">EAT</span>
+      </div>
+
       <!-- HOME OVERVIEW -->
       <div id="dirHomeView">
         <h1 class="dir-title">Recruitment Overview</h1>
@@ -1303,3 +1338,756 @@
   </section>
 
   <footer class="copyright">
+    © JPS — JOB PROBLEM SOLUTION • Kisiita Town Council, Kakumiro District, Uganda
+  </footer>
+</div>
+
+<script>
+  const STORAGE_KEY = "jps_platform_v2";
+  const DIRECTOR_CODE = "JPS/D/001";
+  let currentDirSection = null;
+  let matchMode = "all";
+
+  function nowStamp() {
+    const d = new Date();
+    const dateStr = new Intl.DateTimeFormat("en-UG", {
+      timeZone: "Africa/Kampala",
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    }).format(d);
+    const timeStr = new Intl.DateTimeFormat("en-UG", {
+      timeZone: "Africa/Kampala",
+      hour: "2-digit",
+      minute: "2-digit"
+    }).format(d);
+    return `${dateStr} • ${timeStr}`;
+  }
+
+  function updateDirectorDateBanner() {
+    const dateEl = document.getElementById("dirFullDate");
+    const timeEl = document.getElementById("dirLiveTime");
+    if (!dateEl || !timeEl) return;
+
+    const now = new Date();
+    dateEl.textContent = new Intl.DateTimeFormat("en-UG", {
+      timeZone: "Africa/Kampala",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(now);
+
+    timeEl.textContent = new Intl.DateTimeFormat("en-UG", {
+      timeZone: "Africa/Kampala",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    }).format(now) + " EAT";
+  }
+
+  function getDefaultData() {
+    const stamp = nowStamp();
+    return {
+      seekers: [
+        {
+          id: "JPS/W/001",
+          name: "Nambi Grace",
+          phone: "0772410982",
+          nin: "CF9805210492KL",
+          skill: "Maid",
+          dob: "2001-04-12",
+          age: 25,
+          gender: "Female",
+          marital: "Single",
+          religion: "Christian",
+          language: "Luganda",
+          education: "Senior Four (S4)",
+          years: 4,
+          subcounty: "Kisiita Town Council",
+          village: "Kisiita Central",
+          chair_name: "Mr. Ssewanyana Paul",
+          chair_phone: "0752119834",
+          guardian_name: "Nalwoga Rose",
+          guardian_phone: "0782334190",
+          is_emp: "No",
+          need: "",
+          status: "Available",
+          createdAt: stamp
+        },
+        {
+          id: "JPS/W/002",
+          name: "Mugisha Brian",
+          phone: "0701883412",
+          nin: "CM9503110821RT",
+          skill: "Driver",
+          dob: "1995-03-11",
+          age: 31,
+          gender: "Male",
+          marital: "Married",
+          religion: "Christian",
+          language: "Runyankole",
+          education: "Certificate",
+          years: 6,
+          subcounty: "Kisiita Sub-County",
+          village: "Buhonda",
+          chair_name: "Mrs. Kiconco Jane",
+          chair_phone: "0774901233",
+          guardian_name: "Turyahikayo John",
+          guardian_phone: "0755678912",
+          is_emp: "No",
+          need: "",
+          status: "Available",
+          createdAt: stamp
+        }
+      ],
+      jobs: [
+        {
+          id: "JPS/J/001",
+          emp_name: "Okello David",
+          title: "Experienced House Maid",
+          salary: "250,000 UGX",
+          desc: "Cleaning, laundry, and basic home meals.",
+          gender: "Female",
+          age_range: "20-35",
+          religion: "Christian",
+          status_pref: "Single",
+          language: "Luganda",
+          education: "P7",
+          subcounty: "Kisiita Town Council",
+          village: "Nyamirama",
+          phone: "0774112233",
+          nin: "CM9001020304AB",
+          status: "Open",
+          createdAt: stamp
+        }
+      ],
+      placements: []
+    };
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        const init = getDefaultData();
+        saveData(init);
+        return init;
+      }
+      const parsed = JSON.parse(raw);
+      return {
+        seekers: Array.isArray(parsed.seekers) ? parsed.seekers : [],
+        jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
+        placements: Array.isArray(parsed.placements) ? parsed.placements : []
+      };
+    } catch (e) {
+      return getDefaultData();
+    }
+  }
+
+  function saveData(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function nextCode(prefix, list) {
+    const num = list.length + 1;
+    return `${prefix}/${String(num).padStart(3, "0")}`;
+  }
+
+  function showTab(tabId, btn) {
+    ["seeker", "posts", "checkmatch", "director"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = id === tabId ? "block" : "none";
+    });
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    if (tabId === "posts") renderPublicJobs();
+    if (tabId === "director") {
+      updateDirectorDateBanner();
+      refreshDirectorStats();
+    }
+  }
+
+  function calcAge() {
+    const dobVal = document.getElementById("s_dob").value;
+    if (!dobVal) return;
+    const dob = new Date(dobVal);
+    if (isNaN(dob.getTime())) return;
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    if (age >= 0) document.getElementById("s_age").value = age;
+  }
+
+  function setErr(id, show) {
+    const input = document.getElementById(id);
+    const err = document.getElementById("err-" + id);
+    if (input) input.classList.toggle("red-box", show);
+    if (err) err.style.display = show ? "block" : "none";
+  }
+
+  function registerSeeker() {
+    const fields = [
+      "s_name", "s_phone", "s_nin", "s_skill", "s_dob", "s_age",
+      "s_gender", "s_marital", "s_religion", "s_language", "s_education",
+      "s_years", "s_subcounty", "s_village", "s_chair_name", "s_chair_phone",
+      "s_guardian_name", "s_guardian_phone"
+    ];
+    let ok = true;
+    fields.forEach(f => {
+      const val = (document.getElementById(f).value || "").trim();
+      const invalid = !val;
+      setErr(f, invalid);
+      if (invalid) ok = false;
+    });
+
+    const termsChecked = document.getElementById("s_terms").checked;
+    document.getElementById("err-s_terms").style.display = termsChecked ? "none" : "block";
+    if (!termsChecked) ok = false;
+
+    if (!ok) return;
+
+    const data = loadData();
+    const code = nextCode("JPS/W", data.seekers);
+    const record = {
+      id: code,
+      name: document.getElementById("s_name").value.trim(),
+      phone: document.getElementById("s_phone").value.trim(),
+      nin: document.getElementById("s_nin").value.trim(),
+      skill: document.getElementById("s_skill").value,
+      dob: document.getElementById("s_dob").value,
+      age: Number(document.getElementById("s_age").value),
+      gender: document.getElementById("s_gender").value,
+      marital: document.getElementById("s_marital").value,
+      religion: document.getElementById("s_religion").value,
+      language: document.getElementById("s_language").value,
+      education: document.getElementById("s_education").value,
+      years: Number(document.getElementById("s_years").value),
+      subcounty: document.getElementById("s_subcounty").value.trim(),
+      village: document.getElementById("s_village").value.trim(),
+      chair_name: document.getElementById("s_chair_name").value.trim(),
+      chair_phone: document.getElementById("s_chair_phone").value.trim(),
+      guardian_name: document.getElementById("s_guardian_name").value.trim(),
+      guardian_phone: document.getElementById("s_guardian_phone").value.trim(),
+      is_emp: document.getElementById("s_is_emp").value,
+      need: document.getElementById("s_need").value,
+      status: "Available",
+      createdAt: nowStamp()
+    };
+
+    data.seekers.push(record);
+    saveData(data);
+
+    document.getElementById("s_msg").innerHTML = `
+      <div class="congrats">
+        🎉 Registration Complete! Your JPS Seeker Code is <strong>${code}</strong>.<br>
+        Keep this code to check your match status. Your personal details stay private to the Director.
+      </div>
+    `;
+
+    fields.forEach(f => { document.getElementById(f).value = ""; });
+    document.getElementById("s_terms").checked = false;
+    refreshDirectorStats();
+  }
+
+  function postJob() {
+    const fields = [
+      "j_emp_name", "j_title", "j_salary", "j_desc", "j_gender",
+      "j_religion", "j_status", "j_language", "j_education",
+      "j_subcounty", "j_village", "j_phone", "j_nin"
+    ];
+    let ok = true;
+    fields.forEach(f => {
+      const val = (document.getElementById(f).value || "").trim();
+      const invalid = !val;
+      setErr(f, invalid);
+      if (invalid) ok = false;
+    });
+
+    const termsChecked = document.getElementById("j_terms").checked;
+    document.getElementById("err-j_terms").style.display = termsChecked ? "none" : "block";
+    if (!termsChecked) ok = false;
+
+    if (!ok) return;
+
+    const data = loadData();
+    const code = nextCode("JPS/J", data.jobs);
+    const job = {
+      id: code,
+      emp_name: document.getElementById("j_emp_name").value.trim(),
+      title: document.getElementById("j_title").value.trim(),
+      salary: document.getElementById("j_salary").value.trim(),
+      desc: document.getElementById("j_desc").value.trim(),
+      gender: document.getElementById("j_gender").value,
+      age_range: (document.getElementById("j_age_range").value || "Any").trim(),
+      religion: document.getElementById("j_religion").value,
+      status_pref: document.getElementById("j_status").value,
+      language: document.getElementById("j_language").value,
+      education: document.getElementById("j_education").value,
+      subcounty: document.getElementById("j_subcounty").value.trim(),
+      village: document.getElementById("j_village").value.trim(),
+      phone: document.getElementById("j_phone").value.trim(),
+      nin: document.getElementById("j_nin").value.trim(),
+      status: "Open",
+      createdAt: nowStamp()
+    };
+
+    data.jobs.push(job);
+    saveData(data);
+
+    document.getElementById("j_msg").innerHTML = `
+      <div class="congrats">
+        ✅ Vacancy Published! Your Job Reference Code is <strong>${code}</strong>.<br>
+        Employer contact, NIN, and location remain private to the Director.
+      </div>
+    `;
+
+    fields.concat(["j_age_range"]).forEach(f => { document.getElementById(f).value = ""; });
+    document.getElementById("j_terms").checked = false;
+    renderPublicJobs();
+    refreshDirectorStats();
+  }
+
+  function renderPublicJobs() {
+    const wrap = document.getElementById("publicJobs");
+    if (!wrap) return;
+    const data = loadData();
+    const openJobs = data.jobs.filter(j => j.status !== "Closed");
+
+    if (!openJobs.length) {
+      wrap.innerHTML = `<p class="section-desc">No open vacancies right now. Use the form below to post one.</p>`;
+      return;
+    }
+
+    wrap.innerHTML = openJobs.map(j => `
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">${escapeHtml(j.title)} (${escapeHtml(j.id)})</span>
+          <span class="job-salary">${escapeHtml(j.salary)}</span>
+        </div>
+        <div>${escapeHtml(j.desc)}</div>
+        <div class="job-tags">
+          <span class="job-tag">Gender: ${escapeHtml(j.gender)}</span>
+          <span class="job-tag">Age: ${escapeHtml(j.age_range)}</span>
+          <span class="job-tag">Lang: ${escapeHtml(j.language)}</span>
+          <span class="job-tag">Edu: ${escapeHtml(j.education)}</span>
+          <span class="job-tag">Location: Protected (Director)</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function checkMyMatch() {
+    const code = (document.getElementById("check_code").value || "").trim().toUpperCase();
+    const res = document.getElementById("checkResult");
+    if (!code) {
+      res.innerHTML = `<div class="pay">Please enter a JPS code such as <strong>JPS/W/001</strong> or <strong>JPS/J/001</strong>.</div>`;
+      return;
+    }
+
+    const data = loadData();
+    const matches = data.placements.filter(
+      p => (p.workerId || "").toUpperCase() === code || (p.jobId || "").toUpperCase() === code
+    );
+
+    if (matches.length) {
+      res.innerHTML = matches.map(m => `
+        <div class="congrats">
+          🎯 Match Found for <strong>${escapeHtml(code)}</strong>!<br>
+          Role: <strong>${escapeHtml(m.jobTitle)}</strong> • Status: <strong>${escapeHtml(m.status)}</strong><br>
+          Logged: ${escapeHtml(m.createdAt)} • The JPS Director will coordinate next steps directly.
+        </div>
+      `).join("");
+      return;
+    }
+
+    const seeker = data.seekers.find(s => (s.id || "").toUpperCase() === code);
+    const job = data.jobs.find(j => (j.id || "").toUpperCase() === code);
+    if (seeker || job) {
+      res.innerHTML = `
+        <div class="pay">
+          ⏳ Code <strong>${escapeHtml(code)}</strong> is active in the JPS registry, but no placement has been assigned yet. Check back soon.
+        </div>
+      `;
+    } else {
+      res.innerHTML = `
+        <div class="pay">
+          ❌ No record found for code <strong>${escapeHtml(code)}</strong>. Please double-check your code.
+        </div>
+      `;
+    }
+  }
+
+  function unlockDirector() {
+    const entered = (document.getElementById("d_code").value || "").trim();
+    if (entered === DIRECTOR_CODE) {
+      document.getElementById("dirLoginGate").style.display = "none";
+      document.getElementById("dirDashboardMain").style.display = "block";
+      updateDirectorDateBanner();
+      refreshDirectorStats();
+      backToDirHome();
+    } else {
+      alert("Invalid Director Code.");
+    }
+  }
+
+  function lockDirector() {
+    document.getElementById("d_code").value = "";
+    document.getElementById("dirDashboardMain").style.display = "none";
+    document.getElementById("dirLoginGate").style.display = "block";
+  }
+
+  function resetDemoData() {
+    if (!confirm("Reset JPS data back to sample demo records?")) return;
+    const fresh = getDefaultData();
+    saveData(fresh);
+    renderPublicJobs();
+    refreshDirectorStats();
+    if (currentDirSection) openDirSection(currentDirSection);
+  }
+
+  function refreshDirectorStats() {
+    const data = loadData();
+    const availableWorkers = data.seekers.filter(s => s.status !== "Placed").length;
+    const openJobs = data.jobs.filter(j => j.status !== "Closed").length;
+    document.getElementById("statWorkers").textContent = data.seekers.length;
+    document.getElementById("statEmployers").textContent = data.jobs.length;
+    document.getElementById("statJobs").textContent = openJobs;
+    document.getElementById("statPlacements").textContent = data.placements.length;
+    document.getElementById("statAvailableWorkers").textContent = `${availableWorkers} Ready`;
+  }
+
+  function backToDirHome() {
+    currentDirSection = null;
+    document.getElementById("dirSubView").style.display = "none";
+    document.getElementById("dirHomeView").style.display = "block";
+    refreshDirectorStats();
+  }
+
+  function openDirSection(section) {
+    currentDirSection = section;
+    document.getElementById("dirHomeView").style.display = "none";
+    document.getElementById("dirSubView").style.display = "block";
+    updateDirectorDateBanner();
+
+    const titleEl = document.getElementById("dirSubTitle");
+    const contentEl = document.getElementById("dirSubContent");
+    const data = loadData();
+
+    if (section === "seekers") {
+      titleEl.textContent = "Job Seekers Registry";
+      contentEl.innerHTML = `
+        <input class="dir-search" id="dirSearchInput" placeholder="Search worker by code, skill, or language..." oninput="filterDirCards()">
+        <div id="dirCardsList">${data.seekers.map((s, idx) => renderSeekerCard(s, idx)).join("") || `<p class="dir-record-meta">No workers registered yet.</p>`}</div>
+      `;
+    } else if (section === "employers") {
+      titleEl.textContent = "Employers Directory";
+      contentEl.innerHTML = `
+        <input class="dir-search" id="dirSearchInput" placeholder="Search employer or job code..." oninput="filterDirCards()">
+        <div id="dirCardsList">${data.jobs.map((j, idx) => renderEmployerCard(j, idx)).join("") || `<p class="dir-record-meta">No employers registered yet.</p>`}</div>
+      `;
+    } else if (section === "jobs") {
+      titleEl.textContent = "Jobs & Automatic Series Matching";
+      contentEl.innerHTML = `
+        <div class="dir-match-box">
+          <div class="dir-section-heading">Auto-Match Mode</div>
+          <div class="mode-pills">
+            <button type="button" class="mode-pill-btn ${matchMode === "all" ? "active" : ""}" onclick="setMatchMode('all', this)">All Available</button>
+            <button type="button" class="mode-pill-btn ${matchMode === "language" ? "active" : ""}" onclick="setMatchMode('language', this)">By Language</button>
+            <button type="button" class="mode-pill-btn ${matchMode === "education" ? "active" : ""}" onclick="setMatchMode('education', this)">By Education</button>
+          </div>
+          <label style="color:#cbd5e1">Select Open Vacancy</label>
+          <select id="matchJobSelect" onchange="renderMatchCandidates()">
+            ${data.jobs.map(j => `<option value="${escapeAttr(j.id)}">${escapeHtml(j.id)} — ${escapeHtml(j.title)} (${escapeHtml(j.language)}, ${escapeHtml(j.education)})</option>`).join("")}
+          </select>
+          <div id="matchCandidatesBox" class="sys-series-box"></div>
+        </div>
+        <div id="dirCardsList">${data.jobs.map((j, idx) => renderEmployerCard(j, idx)).join("")}</div>
+      `;
+      renderMatchCandidates();
+    } else if (section === "placements") {
+      titleEl.textContent = "Placement & Commission Log";
+      contentEl.innerHTML = `
+        <div id="dirCardsList">
+          ${data.placements.map((p, idx) => `
+            <div class="dir-record-card">
+              <button class="dots" type="button" onclick="toggleMenu('pmenu-${idx}')">⋮</button>
+              <div class="menu" id="pmenu-${idx}">
+                <button type="button" onclick="togglePlacementFee(${idx})">💰 Toggle Fee Paid Status</button>
+                <button type="button" class="danger" onclick="deletePlacement(${idx})">🗑 Delete Placement</button>
+              </div>
+              <div class="dir-record-top">
+                <b>${escapeHtml(p.jobTitle)}</b>
+                <span class="dir-badge-tag">${escapeHtml(p.workerId)} ↔ ${escapeHtml(p.jobId)}</span>
+                <span class="dir-badge-tag ${p.feePaid ? "" : "dir-badge-warn"}">${p.feePaid ? "Fee Settled" : "Fee Pending"}</span>
+              </div>
+              <div class="dir-record-meta">
+                Worker: <strong>${escapeHtml(p.workerName)}</strong> • Employer: <strong>${escapeHtml(p.employerName)}</strong><br>
+                Salary: ${escapeHtml(p.salary)} • 30% Emp Fee + 10% Wkr Fee
+              </div>
+              <div class="dir-timestamp">Matched: ${escapeHtml(p.createdAt)}</div>
+            </div>
+          `).join("") || `<p class="dir-record-meta">No placements recorded yet.</p>`}
+        </div>
+      `;
+    }
+  }
+
+  function renderSeekerCard(s, idx) {
+    return `
+      <div class="dir-record-card" data-search="${escapeAttr(`${s.id} ${s.name} ${s.skill} ${s.language} ${s.education}`)}">
+        <button class="dots" type="button" onclick="toggleMenu('smenu-${idx}')">⋮</button>
+        <div class="menu" id="smenu-${idx}">
+          <button type="button" onclick="togglePriv('spriv-${idx}')">🔒 Toggle Private Details</button>
+          <button type="button" onclick="toggleEdit('sedit-${idx}')">✏️ Edit Worker</button>
+          <a href="tel:${escapeAttr(s.phone)}">📞 Call ${escapeHtml(s.phone)}</a>
+          <button type="button" class="danger" onclick="deleteSeeker(${idx})">🗑 Delete Worker</button>
+        </div>
+        <div class="dir-record-top">
+          <b>${escapeHtml(s.id)} • ${escapeHtml(s.skill)}</b>
+          <span class="dir-badge-tag ${s.status === "Placed" ? "dir-badge-warn" : ""}">${escapeHtml(s.status || "Available")}</span>
+        </div>
+        <div class="dir-record-meta">
+          Age: ${escapeHtml(s.age)} • Gender: ${escapeHtml(s.gender)} • Lang: ${escapeHtml(s.language)} • Edu: ${escapeHtml(s.education)}
+        </div>
+        <div class="dir-timestamp">Registered: ${escapeHtml(s.createdAt || nowStamp())}</div>
+        <div class="dir-priv-box" id="spriv-${idx}">
+          <strong>Private Record:</strong><br>
+          Name: ${escapeHtml(s.name)} • Phone: ${escapeHtml(s.phone)} • NIN: ${escapeHtml(s.nin)}<br>
+          Area: ${escapeHtml(s.subcounty)}, ${escapeHtml(s.village)} (${escapeHtml(s.years)} yrs)<br>
+          LC1: ${escapeHtml(s.chair_name)} (${escapeHtml(s.chair_phone)}) • Guardian: ${escapeHtml(s.guardian_name)} (${escapeHtml(s.guardian_phone)})
+        </div>
+        <div class="dir-edit-box" id="sedit-${idx}">
+          <label>Skill</label>
+          <input id="edit-s-skill-${idx}" value="${escapeAttr(s.skill)}">
+          <label>Status</label>
+          <select id="edit-s-status-${idx}">
+            <option ${s.status === "Available" ? "selected" : ""}>Available</option>
+            <option ${s.status === "Placed" ? "selected" : ""}>Placed</option>
+          </select>
+          <div class="dir-edit-actions">
+            <button class="dir-btn-green" type="button" onclick="saveSeekerEdit(${idx})">Save</button>
+            <button class="dir-btn-secondary" type="button" onclick="toggleEdit('sedit-${idx}')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderEmployerCard(j, idx) {
+    return `
+      <div class="dir-record-card" data-search="${escapeAttr(`${j.id} ${j.title} ${j.emp_name} ${j.language} ${j.education}`)}">
+        <button class="dots" type="button" onclick="toggleMenu('jmenu-${idx}')">⋮</button>
+        <div class="menu" id="jmenu-${idx}">
+          <button type="button" onclick="togglePriv('jpriv-${idx}')">🔒 Toggle Private Details</button>
+          <button type="button" onclick="toggleEdit('jedit-${idx}')">✏️ Edit Vacancy</button>
+          <a href="tel:${escapeAttr(j.phone)}">📞 Call ${escapeHtml(j.phone)}</a>
+          <button type="button" class="danger" onclick="deleteJob(${idx})">🗑 Delete Vacancy</button>
+        </div>
+        <div class="dir-record-top">
+          <b>${escapeHtml(j.id)} • ${escapeHtml(j.title)}</b>
+          <span class="dir-badge-tag">${escapeHtml(j.salary)}</span>
+        </div>
+        <div class="dir-record-meta">
+          ${escapeHtml(j.desc)}<br>
+          Prefs: ${escapeHtml(j.gender)} • Age ${escapeHtml(j.age_range)} • ${escapeHtml(j.language)} • Min Edu: ${escapeHtml(j.education)}
+        </div>
+        <div class="dir-timestamp">Posted: ${escapeHtml(j.createdAt || nowStamp())}</div>
+        <div class="dir-priv-box" id="jpriv-${idx}">
+          <strong>Private Employer Record:</strong><br>
+          Employer: ${escapeHtml(j.emp_name)} • Phone: ${escapeHtml(j.phone)} • NIN: ${escapeHtml(j.nin)}<br>
+          Location: ${escapeHtml(j.subcounty)}, ${escapeHtml(j.village)}
+        </div>
+        <div class="dir-edit-box" id="jedit-${idx}">
+          <label>Job Title</label>
+          <input id="edit-j-title-${idx}" value="${escapeAttr(j.title)}">
+          <label>Salary</label>
+          <input id="edit-j-salary-${idx}" value="${escapeAttr(j.salary)}">
+          <div class="dir-edit-actions">
+            <button class="dir-btn-green" type="button" onclick="saveJobEdit(${idx})">Save</button>
+            <button class="dir-btn-secondary" type="button" onclick="toggleEdit('jedit-${idx}')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function setMatchMode(mode, btn) {
+    matchMode = mode;
+    document.querySelectorAll(".mode-pill-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderMatchCandidates();
+  }
+
+  function renderMatchCandidates() {
+    const box = document.getElementById("matchCandidatesBox");
+    const sel = document.getElementById("matchJobSelect");
+    if (!box || !sel) return;
+
+    const data = loadData();
+    const job = data.jobs.find(j => j.id === sel.value);
+    if (!job) {
+      box.innerHTML = `<p class="dir-record-meta">Select a job to view matching workers.</p>`;
+      return;
+    }
+
+    let candidates = data.seekers.filter(s => s.status !== "Placed");
+    if (matchMode === "language" && job.language !== "Any") {
+      candidates = candidates.filter(s => s.language.toLowerCase() === job.language.toLowerCase());
+    } else if (matchMode === "education" && job.education !== "Any") {
+      candidates = candidates.filter(s => s.education.toLowerCase() === job.education.toLowerCase());
+    }
+
+    if (!candidates.length) {
+      box.innerHTML = `<p class="dir-record-meta">No available workers match this filter right now.</p>`;
+      return;
+    }
+
+    box.innerHTML = `<div class="dir-section-heading">Suggested Workers (${candidates.length})</div>` + candidates.map(s => `
+      <div class="sys-pair-row">
+        <strong>${escapeHtml(s.id)} — ${escapeHtml(s.name)}</strong> (${escapeHtml(s.skill)}, ${escapeHtml(s.language)}, ${escapeHtml(s.education)})
+        <div style="margin-top:8px">
+          <button class="dir-btn-green" style="width:auto;padding:7px 14px;font-size:12px" type="button" onclick="assignPlacement('${escapeAttr(s.id)}','${escapeAttr(job.id)}')">
+            ✓ Assign Match to ${escapeHtml(job.id)}
+          </button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function assignPlacement(workerId, jobId) {
+    const data = loadData();
+    const worker = data.seekers.find(s => s.id === workerId);
+    const job = data.jobs.find(j => j.id === jobId);
+    if (!worker || !job) return;
+
+    worker.status = "Placed";
+    data.placements.push({
+      workerId: worker.id,
+      workerName: worker.name,
+      jobId: job.id,
+      jobTitle: job.title,
+      employerName: job.emp_name,
+      salary: job.salary,
+      status: "Assigned",
+      feePaid: false,
+      createdAt: nowStamp()
+    });
+    saveData(data);
+    refreshDirectorStats();
+    renderMatchCandidates();
+    alert(`Matched ${worker.id} (${worker.name}) to ${job.id} (${job.title}).`);
+  }
+
+  function toggleMenu(id) {
+    const target = document.getElementById(id);
+    document.querySelectorAll(".menu").forEach(m => {
+      if (m.id !== id) m.style.display = "none";
+    });
+    if (target) {
+      target.style.display = target.style.display === "block" ? "none" : "block";
+    }
+  }
+
+  function togglePriv(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = el.style.display === "block" ? "none" : "block";
+    document.querySelectorAll(".menu").forEach(m => { m.style.display = "none"; });
+  }
+
+  function toggleEdit(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = el.style.display === "block" ? "none" : "block";
+    document.querySelectorAll(".menu").forEach(m => { m.style.display = "none"; });
+  }
+
+  function saveSeekerEdit(idx) {
+    const data = loadData();
+    if (!data.seekers[idx]) return;
+    data.seekers[idx].skill = document.getElementById(`edit-s-skill-${idx}`).value.trim() || data.seekers[idx].skill;
+    data.seekers[idx].status = document.getElementById(`edit-s-status-${idx}`).value;
+    saveData(data);
+    openDirSection("seekers");
+  }
+
+  function saveJobEdit(idx) {
+    const data = loadData();
+    if (!data.jobs[idx]) return;
+    data.jobs[idx].title = document.getElementById(`edit-j-title-${idx}`).value.trim() || data.jobs[idx].title;
+    data.jobs[idx].salary = document.getElementById(`edit-j-salary-${idx}`).value.trim() || data.jobs[idx].salary;
+    saveData(data);
+    renderPublicJobs();
+    openDirSection(currentDirSection || "employers");
+  }
+
+  function deleteSeeker(idx) {
+    if (!confirm("Delete this job seeker record?")) return;
+    const data = loadData();
+    data.seekers.splice(idx, 1);
+    saveData(data);
+    openDirSection("seekers");
+  }
+
+  function deleteJob(idx) {
+    if (!confirm("Delete this job vacancy?")) return;
+    const data = loadData();
+    data.jobs.splice(idx, 1);
+    saveData(data);
+    renderPublicJobs();
+    openDirSection(currentDirSection || "employers");
+  }
+
+  function togglePlacementFee(idx) {
+    const data = loadData();
+    if (!data.placements[idx]) return;
+    data.placements[idx].feePaid = !data.placements[idx].feePaid;
+    saveData(data);
+    openDirSection("placements");
+  }
+
+  function deletePlacement(idx) {
+    if (!confirm("Delete this placement log?")) return;
+    const data = loadData();
+    data.placements.splice(idx, 1);
+    saveData(data);
+    openDirSection("placements");
+  }
+
+  function filterDirCards() {
+    const q = (document.getElementById("dirSearchInput").value || "").toLowerCase().trim();
+    document.querySelectorAll("#dirCardsList .dir-record-card").forEach(card => {
+      const hay = (card.getAttribute("data-search") || "").toLowerCase();
+      card.style.display = hay.includes(q) ? "block" : "none";
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeAttr(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".dots") && !e.target.closest(".menu")) {
+      document.querySelectorAll(".menu").forEach(m => { m.style.display = "none"; });
+    }
+  });
+
+  renderPublicJobs();
+  refreshDirectorStats();
+  updateDirectorDateBanner();
+  setInterval(updateDirectorDateBanner, 1000);
+</script>
+</body>
+</html>
