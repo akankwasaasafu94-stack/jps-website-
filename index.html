@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JPS - JOB PROBLEM SOLUTION</title>
+<title>JPS - JOURNEY PROBLEM SUPPORT</title>
 <meta name="theme-color" content="#0b5e2e">
 <style>
   :root {
@@ -15,7 +15,7 @@
     --text-main: #111827;
     --text-muted: #6b7280;
     --border-light: #e5e7eb;
-    
+
     /* Director Dark Theme Tokens */
     --dir-bg: #090d0b;
     --dir-surface: #111714;
@@ -28,7 +28,7 @@
   }
 
   * { box-sizing: border-box; }
-  
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     margin: 0;
@@ -39,12 +39,12 @@
   }
 
   .container {
-    max-width: 780px;
+    max-width: 820px;
     margin: 0 auto;
-    padding-bottom: 30px;
+    padding-bottom: 36px;
   }
 
-  /* Header */
+  /* Header & Circular Badge Logo */
   header.main-header {
     background: linear-gradient(135deg, #074420 0%, #0b5e2e 50%, #137d40 100%);
     color: #fff;
@@ -53,17 +53,35 @@
     border-radius: 0 0 24px 24px;
     box-shadow: 0 10px 25px -5px rgba(11, 94, 46, 0.25);
   }
-  header.main-header img {
-    width: 84px;
-    height: 84px;
+  .brand-logo-wrap {
+    position: relative;
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 10px;
     border-radius: 50%;
-    background: #fff;
     border: 3px solid #fbbf24;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-logo-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .brand-logo-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: none;
   }
   header.main-header h1 {
-    margin: 10px 0 4px;
+    margin: 6px 0 4px;
     font-size: 22px;
     font-weight: 800;
     letter-spacing: 0.5px;
@@ -71,7 +89,7 @@
   .header-sub {
     margin: 0 0 10px;
     font-size: 13px;
-    opacity: 0.9;
+    opacity: 0.92;
     font-weight: 500;
   }
   .badge {
@@ -90,7 +108,7 @@
   .commission-note {
     font-size: 12px;
     margin: 12px auto 0;
-    max-width: 540px;
+    max-width: 560px;
     background: rgba(0,0,0,0.2);
     padding: 8px 12px;
     border-radius: 10px;
@@ -260,7 +278,7 @@
     margin: 10px 0;
     background: #f9fafb;
   }
-  .job-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .job-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
   .job-title { font-weight: 800; font-size: 16px; color: var(--primary); }
   .job-salary { background: #dcfce7; color: #166534; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
   .job-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -301,8 +319,8 @@
     border: 1px solid var(--dir-border);
     color: #fff;
     text-align: center;
-    font-size: 18px;
-    letter-spacing: 3px;
+    font-size: 16px;
+    letter-spacing: 2px;
     padding: 14px;
     margin: 14px 0;
   }
@@ -310,7 +328,7 @@
     background: var(--dir-green);
     color: #042116;
     border: none;
-    padding: 14px;
+    padding: 12px 16px;
     border-radius: 12px;
     width: 100%;
     font-weight: 800;
@@ -319,7 +337,19 @@
     cursor: pointer;
     transition: opacity 0.2s;
   }
-  .dir-btn-green:hover { opacity: 0.9; }
+  .dir-btn-green:hover { opacity: 0.92; }
+
+  .dir-btn-secondary {
+    background: #1a241f;
+    color: #e5e7eb;
+    border: 1px solid #2d3d35;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .dir-btn-secondary:hover { border-color: var(--dir-green); color: #fff; }
 
   .dir-top-bar {
     display: flex;
@@ -328,6 +358,8 @@
     padding-bottom: 16px;
     margin-bottom: 18px;
     border-bottom: 1px solid var(--dir-border);
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .dir-brand { display: flex; align-items: center; gap: 12px; }
   .dir-logo-box {
@@ -344,7 +376,7 @@
   .dir-brand-text h2 { margin: 0; font-size: 17px; font-weight: 800; color: #fff; }
   .dir-brand-text p { margin: 2px 0 0; font-size: 10px; color: var(--dir-muted); letter-spacing: 0.8px; text-transform: uppercase; }
 
-  .dir-header-actions { display: flex; align-items: center; gap: 8px; }
+  .dir-header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .dir-access-pill {
     background: var(--dir-green-dim);
     color: var(--dir-green);
@@ -419,7 +451,7 @@
     gap: 10px;
   }
   .dir-finance-strip span { font-size: 12px; color: var(--dir-muted); display: block; }
-  .dir-finance-strip strong { font-size: 16px; color: var(--dir-green); font-weight: 800; }
+  .dir-finance-strip strong { font-size: 15px; color: var(--dir-green); font-weight: 800; }
 
   .dir-section-heading {
     font-size: 12px;
@@ -507,12 +539,61 @@
     color: #e5e7eb;
   }
   .dir-record-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding-right: 36px;
+    padding-right: 42px;
     margin-bottom: 6px;
   }
+
+  /* Vertical 3-Dots Button + 4-Item Dropdown Menu */
+  .dots {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    background: #1a221e;
+    border: 1px solid var(--dir-border);
+    color: #fff;
+    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  .dots:hover { border-color: var(--dir-green); color: var(--dir-green); }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 14px;
+    background: #161d19;
+    border: 1px solid #2b3831;
+    border-radius: 12px;
+    z-index: 25;
+    width: 230px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.75);
+    overflow: hidden;
+  }
+  .menu button, .menu a {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-bottom: 1px solid #222c26;
+    background: none;
+    color: #f3f4f6;
+    font-weight: 600;
+    font-size: 12.5px;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+  }
+  .menu button:last-child, .menu a:last-child { border-bottom: none; }
+  .menu button:hover, .menu a:hover { background: #212b26; color: var(--dir-green); }
+  .menu button.danger:hover { color: #f87171; background: rgba(239, 68, 68, 0.14); }
+
   .dir-record-card b { color: #fff; font-size: 15px; }
   .dir-record-meta { font-size: 12.5px; color: var(--dir-muted); line-height: 1.6; }
 
@@ -543,56 +624,7 @@
     line-height: 1.6;
   }
 
-  /* 3-Dot Action Menu */
-  .dots {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    font-size: 18px;
-    cursor: pointer;
-    background: #1a221e;
-    border: 1px solid var(--dir-border);
-    color: #fff;
-    border-radius: 8px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 5;
-  }
-  .dots:hover { border-color: var(--dir-green); }
-  .menu {
-    display: none;
-    position: absolute;
-    top: 50px;
-    right: 14px;
-    background: #161d19;
-    border: 1px solid #2b3831;
-    border-radius: 12px;
-    z-index: 20;
-    width: 220px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.7);
-    overflow: hidden;
-  }
-  .menu button {
-    display: block;
-    width: 100%;
-    padding: 11px 14px;
-    border: none;
-    border-bottom: 1px solid #222c26;
-    background: none;
-    color: #f3f4f6;
-    font-weight: 600;
-    font-size: 12.5px;
-    cursor: pointer;
-    text-align: left;
-  }
-  .menu button:last-child { border-bottom: none; }
-  .menu button:hover { background: #212b26; color: var(--dir-green); }
-  .menu button.danger:hover { color: #f87171; }
-
-  /* Quick Match Modal/Box inside Director */
+  /* Auto Match Box */
   .dir-match-box {
     background: var(--dir-surface);
     border: 1px solid var(--dir-border);
@@ -600,10 +632,54 @@
     border-radius: 14px;
     margin-bottom: 16px;
   }
-  .dir-match-box select {
+  .dir-match-box select, .dir-match-box input {
     background: var(--dir-bg);
     border: 1px solid var(--dir-border);
     color: #fff;
+  }
+  .mode-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+  @media (max-width: 600px) {
+    .mode-pills { grid-template-columns: 1fr; }
+  }
+  .mode-pill-btn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #26332c;
+    background: #0e1310;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .mode-pill-btn.active {
+    background: var(--dir-green-dim);
+    border-color: var(--dir-green);
+    color: var(--dir-green);
+  }
+
+  .sys-series-box {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--dir-border);
+  }
+  .sys-pair-row {
+    background: #0c120f;
+    border: 1px solid #1d2b24;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
   }
 
   .copyright {
@@ -622,12 +698,152 @@
 
 <div class="container">
   <header class="main-header">
-    <img src="1797286228746.jpg" onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='logo.png';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='IMG-20261130-WA8863.jpg';}else{this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230b5e2e%22/><text x=%2250%22 y=%2258%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2234%22 fill=%22%23ffd700%22 text-anchor=%22middle%22>JPS</text></svg>';}" alt="JPS Logo">
-    <h1>JPS — JOB PROBLEM SOLUTION</h1>
-    <p class="header-sub">Verified Recruitment &amp; Placement Agency • 100% Free Registration</p>
+    <div class="brand-logo-wrap" aria-label="Journey Problem Support Kisiita Town Council JPS Logo">
+      <svg class="brand-logo-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="innerSceneClip">
+            <circle cx="200" cy="200" r="144"/>
+          </clipPath>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#bce6f7"/>
+            <stop offset="55%" stop-color="#fbe7c6"/>
+            <stop offset="100%" stop-color="#f7b267"/>
+          </linearGradient>
+          <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#58a6d8"/>
+            <stop offset="50%" stop-color="#2574b8"/>
+            <stop offset="100%" stop-color="#144b82"/>
+          </linearGradient>
+          <path id="topArcPath" d="M 48,200 A 152,152 0 1,1 352,200"/>
+          <path id="botArcPath" d="M 354,198 A 154,154 0 0,1 46,198"/>
+        </defs>
+
+        <!-- Outer White & Blue Badge Rings -->
+        <circle cx="200" cy="200" r="196" fill="#ffffff" stroke="#186ec4" stroke-width="6"/>
+        <circle cx="200" cy="200" r="184" fill="none" stroke="#186ec4" stroke-width="2.5"/>
+        <circle cx="200" cy="200" r="151" fill="none" stroke="#1f7a3e" stroke-width="2.5"/>
+        <circle cx="200" cy="200" r="145" fill="#ffffff" stroke="#186ec4" stroke-width="2"/>
+
+        <!-- Curved Top Title -->
+        <text fill="#143d7a" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25.5" letter-spacing="1.2">
+          <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">JOURNEY PROBLEM SUPPORT</textPath>
+        </text>
+        <polygon points="200,44 202.2,49.5 208,49.8 203.5,53.5 205,59 200,55.8 195,59 196.5,53.5 192,49.8 197.8,49.5" fill="#3a6b4c"/>
+
+        <!-- Curved Bottom Location -->
+        <text fill="#143d7a" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" letter-spacing="1.4">
+          <textPath href="#botArcPath" startOffset="50%" text-anchor="middle">KISIITA TOWN COUNCIL</textPath>
+        </text>
+
+        <!-- Side Stars & Olive Sprigs -->
+        <polygon points="34,194 37.2,201.5 45,202.2 39,207.2 41,215 34,210.8 27,215 29,207.2 23,202.2 30.8,201.5" fill="#2c7a4b"/>
+        <polygon points="366,194 369.2,201.5 377,202.2 371,207.2 373,215 366,210.8 359,215 361,207.2 355,202.2 362.8,201.5" fill="#2c7a4b"/>
+        <polygon points="48,255 50.5,260.5 56,261 51.8,264.8 53,270.5 48,267.5 43,270.5 44.2,264.8 40,261 45.5,260.5" fill="#2c7a4b"/>
+        <polygon points="352,255 354.5,260.5 360,261 355.8,264.8 357,270.5 352,267.5 347,270.5 348.2,264.8 344,261 349.5,260.5" fill="#2c7a4b"/>
+
+        <!-- Left Leaf Sprig -->
+        <g stroke="#2a7b47" fill="#4aa358" stroke-width="1.5">
+          <path d="M 38,236 C 52,258 68,274 86,286" fill="none" stroke-width="2.5"/>
+          <ellipse cx="44" cy="246" rx="8" ry="4" transform="rotate(35 44 246)"/>
+          <ellipse cx="53" cy="259" rx="8" ry="4" transform="rotate(38 53 259)"/>
+          <ellipse cx="64" cy="271" rx="8" ry="4" transform="rotate(35 64 271)"/>
+          <ellipse cx="75" cy="280" rx="7" ry="3.8" transform="rotate(32 75 280)"/>
+          <ellipse cx="52" cy="242" rx="7.5" ry="3.8" transform="rotate(15 52 242)"/>
+          <ellipse cx="62" cy="255" rx="7.5" ry="3.8" transform="rotate(15 62 255)"/>
+          <ellipse cx="73" cy="267" rx="7.5" ry="3.8" transform="rotate(12 73 267)"/>
+        </g>
+
+        <!-- Right Leaf Sprig -->
+        <g stroke="#2a7b47" fill="#4aa358" stroke-width="1.5">
+          <path d="M 362,236 C 348,258 332,274 314,286" fill="none" stroke-width="2.5"/>
+          <ellipse cx="356" cy="246" rx="8" ry="4" transform="rotate(-35 356 246)"/>
+          <ellipse cx="347" cy="259" rx="8" ry="4" transform="rotate(-38 347 259)"/>
+          <ellipse cx="336" cy="271" rx="8" ry="4" transform="rotate(-35 336 271)"/>
+          <ellipse cx="325" cy="280" rx="7" ry="3.8" transform="rotate(-32 325 280)"/>
+          <ellipse cx="348" cy="242" rx="7.5" ry="3.8" transform="rotate(-15 348 242)"/>
+          <ellipse cx="338" cy="255" rx="7.5" ry="3.8" transform="rotate(-15 338 255)"/>
+          <ellipse cx="327" cy="267" rx="7.5" ry="3.8" transform="rotate(-12 327 267)"/>
+        </g>
+
+        <!-- Inner Scene: Sunrise, Bridge, River & JPS -->
+        <g clip-path="url(#innerSceneClip)">
+          <rect x="50" y="50" width="300" height="300" fill="url(#skyGrad)"/>
+
+          <!-- Sun & Rays -->
+          <g fill="#f6c476" opacity="0.65">
+            <polygon points="200,152 112,72 136,72"/>
+            <polygon points="200,152 152,62 176,62"/>
+            <polygon points="200,152 192,58 208,58"/>
+            <polygon points="200,152 224,62 248,62"/>
+            <polygon points="200,152 264,72 288,72"/>
+            <polygon points="200,152 78,105 95,92"/>
+            <polygon points="200,152 322,105 305,92"/>
+          </g>
+          <circle cx="200" cy="152" r="24" fill="#ffe6a7"/>
+
+          <!-- Bold JPS Text -->
+          <text x="200" y="136" text-anchor="middle" fill="#123d7a" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="54" letter-spacing="2">JPS</text>
+
+          <!-- Sparkles -->
+          <path d="M 118,108 L 120.5,114.5 L 127,117 L 120.5,119.5 L 118,126 L 115.5,119.5 L 109,117 L 115.5,114.5 Z" fill="#1e6fa8"/>
+          <path d="M 282,108 L 284.5,114.5 L 291,117 L 284.5,119.5 L 282,126 L 279.5,119.5 L 273,117 L 279.5,114.5 Z" fill="#1e6fa8"/>
+          <path d="M 200,66 L 203,75 L 212,78 L 203,81 L 200,90 L 197,81 L 188,78 L 197,75 Z" fill="#1e6fa8"/>
+
+          <!-- Green Foliage Tufts Near Bridge -->
+          <g fill="#459c47">
+            <ellipse cx="108" cy="154" rx="11" ry="6" transform="rotate(-25 108 154)"/>
+            <ellipse cx="118" cy="148" rx="10" ry="5.5" transform="rotate(-15 118 148)"/>
+            <ellipse cx="292" cy="154" rx="11" ry="6" transform="rotate(25 292 154)"/>
+            <ellipse cx="282" cy="148" rx="10" ry="5.5" transform="rotate(15 282 148)"/>
+          </g>
+
+          <!-- River & Green Banks -->
+          <polygon points="184,215 216,215 245,350 155,350" fill="url(#riverGrad)"/>
+          <path d="M 55,232 Q 125,222 184,225 L 155,350 L 55,350 Z" fill="#5aa844"/>
+          <path d="M 345,232 Q 275,222 216,225 L 245,350 L 345,350 Z" fill="#5aa844"/>
+          <path d="M 184,225 Q 170,275 155,350" fill="none" stroke="#2f7d32" stroke-width="3"/>
+          <path d="M 216,225 Q 230,275 245,350" fill="none" stroke="#2f7d32" stroke-width="3"/>
+
+          <!-- River Ripples -->
+          <g stroke="#bfe6ff" stroke-width="2" fill="none" opacity="0.8">
+            <path d="M 188,242 Q 200,239 212,242"/>
+            <path d="M 182,262 Q 200,258 218,262"/>
+            <path d="M 176,286 Q 200,281 224,286"/>
+            <path d="M 169,314 Q 200,308 231,314"/>
+          </g>
+
+          <!-- Suspension Bridge -->
+          <g stroke="#1b66b3" stroke-width="2.5" fill="none">
+            <path d="M 76,184 Q 200,206 324,184"/>
+            <path d="M 142,156 Q 200,196 258,156"/>
+            <line x1="156" y1="165" x2="156" y2="191" stroke-width="1.6"/>
+            <line x1="170" y1="173" x2="170" y2="193" stroke-width="1.6"/>
+            <line x1="185" y1="178" x2="185" y2="194" stroke-width="1.6"/>
+            <line x1="200" y1="180" x2="200" y2="195" stroke-width="1.6"/>
+            <line x1="215" y1="178" x2="215" y2="194" stroke-width="1.6"/>
+            <line x1="230" y1="173" x2="230" y2="193" stroke-width="1.6"/>
+            <line x1="244" y1="165" x2="244" y2="191" stroke-width="1.6"/>
+          </g>
+          <path d="M 76,192 Q 200,214 324,192 L 324,198 Q 200,220 76,198 Z" fill="#1f7a3e"/>
+          <rect x="139" y="150" width="6" height="65" fill="#1e6fb8"/>
+          <rect x="255" y="150" width="6" height="65" fill="#1e6fb8"/>
+
+          <!-- Two Figures Crossing Bridge -->
+          <g fill="#123d7a">
+            <circle cx="191" cy="161" r="3.4"/>
+            <path d="M 189,165 L 193,165 L 194,176 L 196,187 L 193,187 L 191,177 L 188,187 L 185,187 L 188,176 Z"/>
+            <circle cx="209" cy="161" r="3.4"/>
+            <path d="M 207,165 L 211,165 L 212,176 L 215,187 L 212,187 L 209,177 L 206,187 L 203,187 L 206,176 Z"/>
+          </g>
+        </g>
+      </svg>
+      <img id="customLogoImg" class="brand-logo-img" alt="Journey Problem Support Logo">
+    </div>
+    <h1>JPS — JOURNEY PROBLEM SUPPORT</h1>
+    <p class="header-sub">Verified Support &amp; Placement Agency • 100% Free Registration</p>
     <span class="badge">🔒 STRICT PRIVACY • NIN &amp; CONTACTS VISIBLE ONLY TO DIRECTOR</span>
     <div class="commission-note">
-      <strong>Agency Commission (First Month Only):</strong> Employer pays 30% after receiving worker • Worker pays 10% after starting work.
+      <strong>Support Commission (First Month Only):</strong> Employer pays 30% after receiving worker • Worker pays 10% after starting work.
     </div>
   </header>
 
@@ -836,26 +1052,30 @@
         <div class="err-msg" id="err-j_gender">⚠️ Select gender preference</div>
       </div>
       <div class="form-group">
-        <label>Preferred Religion *</label>
-        <select id="j_religion"><option value="">Select</option><option>Christian</option><option>Muslim</option><option>Catholic</option><option>Orthodox</option><option>Any</option></select>
-        <div class="err-msg" id="err-j_religion">⚠️ Select religion preference</div>
+        <label>Preferred Age Range (Optional)</label>
+        <input id="j_age_range" placeholder="e.g. 20-35 or Any">
       </div>
     </div>
 
     <div class="form-grid">
+      <div class="form-group">
+        <label>Preferred Religion *</label>
+        <select id="j_religion"><option value="">Select</option><option>Christian</option><option>Muslim</option><option>Catholic</option><option>Orthodox</option><option>Any</option></select>
+        <div class="err-msg" id="err-j_religion">⚠️ Select religion preference</div>
+      </div>
       <div class="form-group">
         <label>Preferred Marital Status *</label>
         <select id="j_status"><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option><option>Any</option></select>
         <div class="err-msg" id="err-j_status">⚠️ Select status preference</div>
       </div>
+    </div>
+
+    <div class="form-grid">
       <div class="form-group">
         <label>Preferred Language *</label>
         <select id="j_language"><option value="">Select</option><option>English</option><option>Luganda</option><option>Runyankole</option><option>Any</option></select>
         <div class="err-msg" id="err-j_language">⚠️ Select language preference</div>
       </div>
-    </div>
-
-    <div class="form-grid">
       <div class="form-group">
         <label>Minimum Education *</label>
         <select id="j_education">
@@ -865,24 +1085,28 @@
         </select>
         <div class="err-msg" id="err-j_education">⚠️ Select education requirement</div>
       </div>
+    </div>
+
+    <div class="form-grid">
       <div class="form-group">
         <label>Work Sub-county * 🔒 Private</label>
         <input id="j_subcounty" placeholder="Hidden from public">
         <div class="err-msg" id="err-j_subcounty">⚠️ Enter sub-county</div>
       </div>
-    </div>
-
-    <div class="form-grid">
       <div class="form-group">
         <label>Employer Phone * 🔒 Private</label>
         <input id="j_phone" placeholder="e.g. 0770000000">
         <div class="err-msg" id="err-j_phone">⚠️ Enter phone number</div>
       </div>
+    </div>
+
+    <div class="form-grid">
       <div class="form-group">
         <label>Employer NIN * 🔒 Private</label>
         <input id="j_nin" placeholder="Hidden from public">
         <div class="err-msg" id="err-j_nin">⚠️ Enter NIN</div>
       </div>
+      <div class="form-group"></div>
     </div>
 
     <div class="terms">
@@ -911,11 +1135,11 @@
       <div class="dir-logo-box" style="margin:0 auto 16px;width:54px;height:54px;">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
       </div>
-      <h2 style="margin:0 0 6px;font-size:20px">JPS Executive Portal</h2>
+      <h2 style="margin:0 0 6px;font-size:20px">Journey Problem Support Portal</h2>
       <p style="color:var(--dir-muted);font-size:13px;margin:0 0 16px">Authorized Director authentication required to access confidential records &amp; placements.</p>
-      <input id="d_code" type="password" placeholder="••••••" onkeypress="if(event.key==='Enter') unlockDirector()">
+      <input id="d_code" type="password" placeholder="Enter Director Password" onkeypress="if(event.key==='Enter') unlockDirector()">
       <button class="dir-btn-green" type="button" onclick="unlockDirector()">🔓 Authenticate &amp; Unlock</button>
-      <p style="font-size:11px;color:#6b7280;margin-top:12px">Default Demo PIN: <strong>1234</strong></p>
+      <p style="font-size:11px;color:#6b7280;margin-top:12px">Director Code: <strong>JPS/D/001</strong></p>
     </div>
 
     <!-- Main Unlocked Dashboard -->
@@ -927,19 +1151,20 @@
           </div>
           <div class="dir-brand-text">
             <h2>JPS COMMAND</h2>
-            <p>DIRECTOR EXECUTIVE SUITE</p>
+            <p>JOURNEY PROBLEM SUPPORT • DIRECTOR SUITE</p>
           </div>
         </div>
         <div class="dir-header-actions">
           <span class="dir-access-pill">● Verified Session</span>
-          <button class="dir-lock-btn" onclick="lockDirector()" title="Lock Dashboard">Lock</button>
+          <button class="dir-lock-btn" onclick="resetDemoData()" type="button">🔄 Reset Demo Data</button>
+          <button class="dir-lock-btn" onclick="lockDirector()" type="button">Lock</button>
         </div>
       </div>
 
       <!-- HOME OVERVIEW -->
       <div id="dirHomeView">
         <h1 class="dir-title">Recruitment Overview</h1>
-        <p class="dir-subtitle">Real-time agency metrics, confidential verification &amp; placement control</p>
+        <p class="dir-subtitle">Real-time agency metrics, 4-action vertical menus, systematic auto-matching &amp; placements</p>
 
         <div class="dir-stats-grid">
           <div class="dir-stat-card" onclick="openDirSection('seekers')">
@@ -995,7 +1220,7 @@
               </div>
               <div class="dir-menu-info">
                 <h4>Job Seekers Registry</h4>
-                <p>Inspect NIN, LC1 Chairperson, Guardian &amp; assign jobs</p>
+                <p>Vertical ⋮ menu: NIN &amp; Guardian, Assign Job, Call, Delete</p>
               </div>
             </div>
             <span class="dir-chevron">›</span>
@@ -1008,7 +1233,7 @@
               </div>
               <div class="dir-menu-info">
                 <h4>Employers Directory</h4>
-                <p>Verify employer NIN, private phone numbers &amp; locations</p>
+                <p>Vertical ⋮ menu: Private NIN, Assign/Match, Call, Delete</p>
               </div>
             </div>
             <span class="dir-chevron">›</span>
@@ -1020,8 +1245,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
               </div>
               <div class="dir-menu-info">
-                <h4>Job Vacancies &amp; Matching</h4>
-                <p>Manage open job posts and pair qualified candidates</p>
+                <h4>Jobs &amp; Automatic Series Matching</h4>
+                <p>Auto-match by Age+Sex+Skill, Skill+Age+Sex, or Skill Only</p>
               </div>
             </div>
             <span class="dir-chevron">›</span>
@@ -1046,7 +1271,7 @@
       <div id="dirSubView" style="display:none">
         <div class="dir-subview-header">
           <h3 id="dirSubTitle">Section</h3>
-          <button class="dir-back-btn" onclick="backToDirHome()">← Overview</button>
+          <button class="dir-back-btn" onclick="backToDirHome()" type="button">← Overview</button>
         </div>
         <div id="dirSubContent"></div>
       </div>
@@ -1054,62 +1279,103 @@
   </section>
 
   <footer class="copyright">
-    © 2026 JPS — JOB PROBLEM SOLUTION • Strict Data Privacy &amp; Verified Placements
+    © 2026 JPS — JOURNEY PROBLEM SUPPORT • Strict Data Privacy &amp; Verified Placements
   </footer>
 </div>
 
 <script>
-  const DIRECTOR_PIN = "1234";
+  const DIRECTOR_PIN = "JPS/D/001";
+  const STORAGE_KEY = "jps_db_v9";
   let currentDirSection = null;
+  let activeMatchMode = "age_sex_skill"; // 'age_sex_skill' | 'skill_age_sex' | 'skill_only'
 
-  // Initialize Storage with Realistic Seed Data if Empty
-  function getDB() {
-    let db = JSON.parse(localStorage.getItem('jps_db_v2'));
-    if (!db) {
-      db = {
-        seekers: [
-          {
-            code: "JPS/W/001", name: "Nambi Grace", phone: "0772410982", nin: "CF9805210492KL",
-            dob: "1998-05-12", age: "28", gender: "Female", marital: "Single", religion: "Christian",
-            language: "Luganda", education: "Senior Four (S4)", subcounty: "Wakiso Town", village: "Mpunga",
-            years: "4", skill: "Maid", chairName: "Mr. Ssewanyana Paul", chairPhone: "0752119834",
-            guardianName: "Nalwoga Rose", guardianPhone: "0782334190", isEmp: "No", need: "", status: "Available"
-          },
-          {
-            code: "JPS/W/002", name: "Mugisha Brian", phone: "0701883412", nin: "CM9503110821RT",
-            dob: "1995-03-11", age: "31", gender: "Male", marital: "Married", religion: "Catholic",
-            language: "Runyankole", education: "Certificate", subcounty: "Makindye", village: "Kibuye",
-            years: "6", skill: "Driver", chairName: "Mrs. Kiconco Jane", chairPhone: "0774901233",
-            guardianName: "Turyahikayo John", guardianPhone: "0755678912", isEmp: "No", need: "", status: "Available"
-          }
-        ],
-        jobs: [
-          {
-            code: "JPS/J/001", title: "Live-in House Maid", subcounty: "Ntinda", salary: "250,000 UGX",
-            desc: "General home cleaning, laundry, and basic meal preparation for a small family.",
-            gender: "Female", religion: "Any", status: "Single", language: "Luganda", education: "P7",
-            phone: "0772990112", nin: "CF8409120045MN", state: "Open"
-          },
-          {
-            code: "JPS/J/002", title: "Family & Errand Driver", subcounty: "Kololo", salary: "500,000 UGX",
-            desc: "Valid Class B permit required. School drops and office commutes.",
-            gender: "Male", religion: "Any", status: "Any", language: "English", education: "Senior Four (S4)",
-            phone: "0752884100", nin: "CM8001220931PQ", state: "Open"
-          }
-        ],
-        placements: []
+  // Optional local logo override if placed beside the HTML file
+  (function initCustomLogo() {
+    const imgEl = document.getElementById("customLogoImg");
+    const candidates = ["jps-logo.jpg", "jps-logo.png", "1797286228746.jpg", "logo.png"];
+    let i = 0;
+    function tryNext() {
+      if (i >= candidates.length) return;
+      const probe = new Image();
+      probe.onload = function() {
+        imgEl.src = candidates[i];
+        imgEl.style.display = "block";
       };
+      probe.onerror = function() {
+        i++;
+        tryNext();
+      };
+      probe.src = candidates[i];
+    }
+    tryNext();
+  })();
+
+  function createInitialDB() {
+    return {
+      seekers: [
+        {
+          code: "JPS/W/001", name: "Nambi Grace", phone: "0772410982", nin: "CF9805210492KL",
+          dob: "1998-05-12", age: 28, gender: "Female", marital: "Single", religion: "Christian",
+          language: "Luganda", education: "Senior Four (S4)", subcounty: "Wakiso Town", village: "Mpunga",
+          years: "4", skill: "Maid", chairName: "Mr. Ssewanyana Paul", chairPhone: "0752119834",
+          guardianName: "Nalwoga Rose", guardianPhone: "0782334190", isEmp: "No", need: "", status: "Available"
+        },
+        {
+          code: "JPS/W/002", name: "Mugisha Brian", phone: "0701883412", nin: "CM9503110821RT",
+          dob: "1995-03-11", age: 31, gender: "Male", marital: "Married", religion: "Catholic",
+          language: "Runyankole", education: "Certificate", subcounty: "Makindye", village: "Kibuye",
+          years: "6", skill: "Driver", chairName: "Mrs. Kiconco Jane", chairPhone: "0774901233",
+          guardianName: "Turyahikayo John", guardianPhone: "0755678912", isEmp: "No", need: "", status: "Available"
+        },
+        {
+          code: "JPS/W/003", name: "Achieng Mary", phone: "0789123456", nin: "CF0109220114AB",
+          dob: "2001-09-22", age: 25, gender: "Female", marital: "Single", religion: "Christian",
+          language: "English", education: "Senior Six (S6)", subcounty: "Kisiita", village: "Nyamirama",
+          years: "5", skill: "Maid", chairName: "Mr. Kato Samuel", chairPhone: "0771223344",
+          guardianName: "Apio Esther", guardianPhone: "0703445566", isEmp: "No", need: "", status: "Available"
+        }
+      ],
+      jobs: [
+        {
+          code: "JPS/J/001", title: "Live-in House Maid", subcounty: "Ntinda", salary: "250,000 UGX",
+          desc: "General home cleaning, laundry, and basic meal preparation for a small family.",
+          gender: "Female", ageRange: "22-35", religion: "Any", status: "Single", language: "Luganda", education: "P7",
+          phone: "0772990112", nin: "CF8409120045MN", state: "Open"
+        },
+        {
+          code: "JPS/J/002", title: "Family & Errand Driver", subcounty: "Kololo", salary: "500,000 UGX",
+          desc: "Valid Class B permit required. School drops and office commutes.",
+          gender: "Male", ageRange: "25-45", religion: "Any", status: "Any", language: "English", education: "Senior Four (S4)",
+          phone: "0752884100", nin: "CM8001220931PQ", state: "Open"
+        }
+      ],
+      placements: []
+    };
+  }
+
+  function getDB() {
+    let db = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!db) {
+      db = createInitialDB();
       saveDB(db);
     }
     return db;
   }
 
   function saveDB(db) {
-    localStorage.setItem('jps_db_v2', JSON.stringify(db));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     updateStats();
   }
 
-  // Tab Navigation
+  function resetDemoData() {
+    if (!confirm("Reset all demo workers, jobs, and placements back to clean default data?")) return;
+    const fresh = createInitialDB();
+    saveDB(fresh);
+    renderPublicJobs();
+    if (currentDirSection) renderDirSection(currentDirSection);
+    alert("✅ Demo data reset successfully.");
+  }
+
   function showTab(tabId, btn) {
     ['seeker', 'posts', 'checkmatch', 'director'].forEach(id => {
       document.getElementById(id).style.display = (id === tabId) ? 'block' : 'none';
@@ -1120,7 +1386,6 @@
     if (tabId === 'director') updateStats();
   }
 
-  // Auto Age Calculation
   function calcAge() {
     const dob = document.getElementById('s_dob').value;
     if (!dob) return;
@@ -1132,7 +1397,6 @@
     if (age >= 0) document.getElementById('s_age').value = age;
   }
 
-  // Validation Helper
   function validateFields(fields) {
     let valid = true;
     fields.forEach(f => {
@@ -1154,7 +1418,6 @@
     return valid;
   }
 
-  // Register Seeker
   function registerSeeker() {
     const req = [
       { id: 's_name' }, { id: 's_phone', type: 'phone' }, { id: 's_nin' },
@@ -1172,8 +1435,7 @@
     }
 
     const db = getDB();
-    const num = String(db.seekers.length + 1).padStart(3, '0');
-    const code = `JPS/W/${num}`;
+    const code = `JPS/W/${String(db.seekers.length + 1).padStart(3, '0')}`;
 
     db.seekers.push({
       code,
@@ -1181,7 +1443,7 @@
       phone: document.getElementById('s_phone').value.trim(),
       nin: document.getElementById('s_nin').value.trim().toUpperCase(),
       dob: document.getElementById('s_dob').value,
-      age: document.getElementById('s_age').value,
+      age: parseInt(document.getElementById('s_age').value, 10) || 0,
       gender: document.getElementById('s_gender').value,
       marital: document.getElementById('s_marital').value,
       religion: document.getElementById('s_religion').value,
@@ -1209,7 +1471,6 @@
       </div>`;
   }
 
-  // Post Job
   function postJob() {
     const req = [
       { id: 'j_title' }, { id: 'j_subcounty' }, { id: 'j_salary' }, { id: 'j_desc' },
@@ -1224,8 +1485,7 @@
     }
 
     const db = getDB();
-    const num = String(db.jobs.length + 1).padStart(3, '0');
-    const code = `JPS/J/${num}`;
+    const code = `JPS/J/${String(db.jobs.length + 1).padStart(3, '0')}`;
 
     db.jobs.push({
       code,
@@ -1234,6 +1494,7 @@
       salary: document.getElementById('j_salary').value.trim(),
       desc: document.getElementById('j_desc').value.trim(),
       gender: document.getElementById('j_gender').value,
+      ageRange: document.getElementById('j_age_range').value.trim() || "Any",
       religion: document.getElementById('j_religion').value,
       status: document.getElementById('j_status').value,
       language: document.getElementById('j_language').value,
@@ -1253,7 +1514,6 @@
       </div>`;
   }
 
-  // Render Public Jobs (Zero Private Info)
   function renderPublicJobs() {
     const db = getDB();
     const openJobs = db.jobs.filter(j => j.state === "Open");
@@ -1273,6 +1533,7 @@
         <p style="margin:4px 0 8px;font-size:13.5px;color:#374151">${j.desc}</p>
         <div class="job-tags">
           <span class="job-tag">Gender: ${j.gender}</span>
+          <span class="job-tag">Age: ${j.ageRange || 'Any'}</span>
           <span class="job-tag">Religion: ${j.religion}</span>
           <span class="job-tag">Status: ${j.status}</span>
           <span class="job-tag">Language: ${j.language}</span>
@@ -1282,7 +1543,6 @@
     `).join('');
   }
 
-  // Check Match Status
   function checkMyMatch() {
     const code = document.getElementById('check_code').value.trim().toUpperCase();
     const res = document.getElementById('checkResult');
@@ -1326,7 +1586,7 @@
       document.getElementById('d_code').value = '';
       updateStats();
     } else {
-      alert("❌ Invalid Director Security PIN.");
+      alert("❌ Invalid Director Security Code.");
     }
   }
 
@@ -1360,186 +1620,175 @@
     renderDirSection(sec);
   }
 
-  function toggleMenu(id) {
+  function toggleMenu(id, ev) {
+    if (ev) ev.stopPropagation();
     document.querySelectorAll('.menu').forEach(m => {
       if (m.id !== id) m.style.display = 'none';
     });
     const el = document.getElementById(id);
-    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
   }
 
   function togglePriv(id) {
     const el = document.getElementById(id);
+    if (!el) return;
     el.style.display = (el.style.display === 'block') ? 'none' : 'block';
   }
 
-  function renderDirSection(sec) {
-    const db = getDB();
-    const titleEl = document.getElementById('dirSubTitle');
-    const contentEl = document.getElementById('dirSubContent');
-
-    if (sec === 'seekers') {
-      titleEl.innerText = `Job Seekers (${db.seekers.length})`;
-      contentEl.innerHTML = `
-        <input class="dir-search" placeholder="Search by name, skill, sub-county, or code..." onkeyup="filterDirCards(this.value)">
-        <div id="dirCardsList">
-          ${db.seekers.map((s, idx) => `
-            <div class="dir-record-card dir-filter-item">
-              <div class="dots" onclick="toggleMenu('menu-s-${idx}')">⋮</div>
-              <div class="menu" id="menu-s-${idx}">
-                <button onclick="togglePriv('priv-s-${idx}');toggleMenu('menu-s-${idx}')">🔒 Toggle NIN &amp; Guardian</button>
-                <button onclick="quickAssignSeeker('${s.code}')">🤝 Assign to Open Job</button>
-                <button class="danger" onclick="deleteRecord('seekers', ${idx})">🗑️ Remove Seeker</button>
-              </div>
-              <div class="dir-record-top">
-                <div>
-                  <span class="dir-badge-tag">${s.code}</span>
-                  <span class="dir-badge-tag ${s.status !== 'Available' ? 'dir-badge-warn' : ''}">${s.status}</span>
-                  <b style="display:block;margin-top:6px">${s.name} • ${s.skill}</b>
-                </div>
-              </div>
-              <div class="dir-record-meta">
-                📞 <strong>${s.phone}</strong> • ${s.gender}, ${s.age} yrs • ${s.marital}<br>
-                📍 ${s.subcounty} (${s.village}, ${s.years} yrs) • Edu: ${s.education} • Lang: ${s.language}
-              </div>
-              <div class="dir-priv-box" id="priv-s-${idx}">
-                <strong>🔒 CONFIDENTIAL VERIFICATION DATA</strong><br>
-                • <strong>NIN:</strong> ${s.nin}<br>
-                • <strong>LC1 Chairperson:</strong> ${s.chairName} (${s.chairPhone})<br>
-                • <strong>Parent/Guardian:</strong> ${s.guardianName} (${s.guardianPhone})
-              </div>
-            </div>
-          `).join('') || '<p style="color:#9ca3af">No registered job seekers yet.</p>'}
-        </div>`;
-    }
-
-    if (sec === 'employers') {
-      titleEl.innerText = `Employers Directory (${db.jobs.length})`;
-      contentEl.innerHTML = `
-        <input class="dir-search" placeholder="Search employers by code, phone, sub-county, or NIN..." onkeyup="filterDirCards(this.value)">
-        <div id="dirCardsList">
-          ${db.jobs.map((j, idx) => `
-            <div class="dir-record-card dir-filter-item">
-              <div class="dots" onclick="toggleMenu('menu-e-${idx}')">⋮</div>
-              <div class="menu" id="menu-e-${idx}">
-                <button onclick="togglePriv('priv-e-${idx}');toggleMenu('menu-e-${idx}')">🔒 Toggle Private NIN</button>
-                <button class="danger" onclick="deleteRecord('jobs', ${idx})">🗑️ Delete Record</button>
-              </div>
-              <div class="dir-record-top">
-                <div>
-                  <span class="dir-badge-tag">${j.code}</span>
-                  <span class="dir-badge-tag ${j.state !== 'Open' ? 'dir-badge-warn' : ''}">${j.state}</span>
-                  <b style="display:block;margin-top:6px">Employer for: ${j.title}</b>
-                </div>
-              </div>
-              <div class="dir-record-meta">
-                📞 Private Phone: <strong>${j.phone}</strong> • 📍 Sub-county: <strong>${j.subcounty}</strong><br>
-                💰 Offered Salary: ${j.salary} • Requirements: ${j.gender}, ${j.religion}, ${j.education}
-              </div>
-              <div class="dir-priv-box" id="priv-e-${idx}">
-                <strong>🔒 CONFIDENTIAL EMPLOYER ID</strong><br>
-                • <strong>Employer NIN:</strong> ${j.nin}
-              </div>
-            </div>
-          `).join('') || '<p style="color:#9ca3af">No employer records found.</p>'}
-        </div>`;
-    }
-
-    if (sec === 'jobs') {
-      const openJobs = db.jobs.filter(j => j.state === "Open");
-      const availSeekers = db.seekers.filter(s => s.status === "Available");
-      titleEl.innerText = `Jobs & Placement Matching`;
-
-      contentEl.innerHTML = `
-        <div class="dir-match-box">
-          <h4 style="margin:0 0 10px;color:#10b981;font-size:14px">⚡ Direct Candidate-to-Job Pairing</h4>
-          <select id="match_job_sel">
-            <option value="">-- Select Open Job Vacancy --</option>
-            ${openJobs.map(j => `<option value="${j.code}">${j.code} — ${j.title} (${j.subcounty} • ${j.salary})</option>`).join('')}
-          </select>
-          <select id="match_worker_sel">
-            <option value="">-- Select Available Worker --</option>
-            ${availSeekers.map(s => `<option value="${s.code}">${s.code} — ${s.name} (${s.skill} • ${s.subcounty})</option>`).join('')}
-          </select>
-          <button class="dir-btn-green" onclick="executeMatch()" style="margin-top:6px">🤝 Confirm &amp; Activate Placement</button>
-        </div>
-
-        <input class="dir-search" placeholder="Filter job vacancies..." onkeyup="filterDirCards(this.value)">
-        <div id="dirCardsList">
-          ${db.jobs.map((j, idx) => `
-            <div class="dir-record-card dir-filter-item">
-              <div class="dots" onclick="toggleMenu('menu-j-${idx}')">⋮</div>
-              <div class="menu" id="menu-j-${idx}">
-                <button onclick="toggleJobState(${idx})">🔄 Toggle Open / Filled</button>
-                <button class="danger" onclick="deleteRecord('jobs', ${idx})">🗑️ Delete Job</button>
-              </div>
-              <span class="dir-badge-tag">${j.code}</span>
-              <span class="dir-badge-tag ${j.state !== 'Open' ? 'dir-badge-warn' : ''}">${j.state}</span>
-              <b style="display:block;margin-top:6px">${j.title} — ${j.salary}</b>
-              <div class="dir-record-meta">
-                📍 ${j.subcounty} • 📞 ${j.phone}<br>
-                ${j.desc}
-              </div>
-            </div>
-          `).join('')}
-        </div>`;
-    }
-
-    if (sec === 'placements') {
-      titleEl.innerText = `Successful Placements (${db.placements.length})`;
-      contentEl.innerHTML = `
-        <div id="dirCardsList">
-          ${db.placements.map((p, idx) => `
-            <div class="dir-record-card">
-              <div class="dots" onclick="toggleMenu('menu-p-${idx}')">⋮</div>
-              <div class="menu" id="menu-p-${idx}">
-                <button onclick="toggleFeeStatus(${idx}, 'empPaid')">💰 Toggle Employer 30% Paid</button>
-                <button onclick="toggleFeeStatus(${idx}, 'wkrPaid')">💰 Toggle Worker 10% Paid</button>
-                <button class="danger" onclick="undoPlacement(${idx})">↩️ Cancel Placement</button>
-              </div>
-              <span class="dir-badge-tag">MATCHED</span>
-              <span class="dir-badge-tag">${p.date}</span>
-              <b style="display:block;margin-top:6px">${p.jobTitle} (${p.jobCode})</b>
-              <div class="dir-record-meta">
-                👤 <strong>Worker:</strong> ${p.workerName} (${p.workerCode}) • 📞 ${p.workerPhone}<br>
-                🏢 <strong>Employer Phone:</strong> ${p.employerPhone} • 📍 ${p.subcounty}<br>
-                💵 <strong>Commission Tracking:</strong>
-                <span style="color:${p.empPaid ? '#10b981' : '#fbbf24'}">Employer 30%: ${p.empPaid ? 'PAID ✅' : 'PENDING ⏳'}</span> | 
-                <span style="color:${p.wkrPaid ? '#10b981' : '#fbbf24'}">Worker 10%: ${p.wkrPaid ? 'PAID ✅' : 'PENDING ⏳'}</span>
-              </div>
-            </div>
-          `).join('') || '<p style="color:#9ca3af">No placements recorded yet. Go to "Job Vacancies & Matching" to pair candidates.</p>'}
-        </div>`;
-    }
-  }
-
-  function filterDirCards(q) {
-    q = q.toLowerCase();
-    document.querySelectorAll('.dir-filter-item').forEach(card => {
-      card.style.display = card.innerText.toLowerCase().includes(q) ? 'block' : 'none';
-    });
-  }
-
-  function quickAssignSeeker(workerCode) {
+  function assignFromMenu(workerCode) {
     openDirSection('jobs');
     setTimeout(() => {
-      const sel = document.getElementById('match_worker_sel');
-      if (sel) sel.value = workerCode;
-    }, 50);
+      const sel = document.getElementById('auto_job_sel');
+      if (sel && sel.value) runAutoMatchForSelectedJob(workerCode);
+    }, 30);
   }
 
-  function executeMatch() {
-    const jobCode = document.getElementById('match_job_sel').value;
-    const workerCode = document.getElementById('match_worker_sel').value;
-    if (!jobCode || !workerCode) {
-      alert("⚠️ Please select both an Open Job and an Available Worker.");
+  function deleteRecordFromMenu(collection, idx) {
+    const db = getDB();
+    const item = db[collection][idx];
+    if (!item) return;
+    if (!confirm(`Delete ${item.name || item.title} (${item.code})?`)) return;
+    db[collection].splice(idx, 1);
+    saveDB(db);
+    renderDirSection(currentDirSection);
+  }
+
+  // Automatic Series Matching Engine (3 Modes)
+  function setMatchMode(mode) {
+    activeMatchMode = mode;
+    if (currentDirSection === 'jobs') {
+      renderDirSection('jobs');
+    }
+  }
+
+  function parseAgeRange(rangeStr) {
+    if (!rangeStr || rangeStr.toLowerCase() === 'any') return null;
+    const nums = rangeStr.match(/\d+/g);
+    if (!nums || !nums.length) return null;
+    if (nums.length === 1) {
+      const target = parseInt(nums[0], 10);
+      return { min: target - 3, max: target + 3 };
+    }
+    return { min: parseInt(nums[0], 10), max: parseInt(nums[1], 10) };
+  }
+
+  function skillMatchesJob(workerSkill, job) {
+    const ws = (workerSkill || '').toLowerCase().trim();
+    const jt = (job.title || '').toLowerCase();
+    const jd = (job.desc || '').toLowerCase();
+    if (!ws) return false;
+    if (jt.includes(ws) || jd.includes(ws)) return true;
+
+    const synonyms = {
+      maid: ['housemaid', 'housekeeper', 'cleaner', 'domestic'],
+      'shamba boy': ['garden', 'shamba', 'farm', 'agriculture'],
+      'shop attendant': ['shop', 'sales', 'attendant', 'store', 'cashier'],
+      driver: ['driver', 'driving', 'chauffeur', 'permit'],
+      cook: ['cook', 'chef', 'kitchen', 'meal'],
+      security: ['guard', 'security', 'askari', 'watchman'],
+      babysitter: ['nanny', 'babysitter', 'childcare', 'baby']
+    };
+    const words = synonyms[ws] || [ws];
+    return words.some(w => jt.includes(w) || jd.includes(w));
+  }
+
+  function ageMatchesJob(workerAge, job) {
+    const age = parseInt(workerAge, 10);
+    const bounds = parseAgeRange(job.ageRange);
+    if (!bounds) return true;
+    if (!age) return false;
+    return age >= bounds.min && age <= bounds.max;
+  }
+
+  function genderMatchesJob(workerGender, job) {
+    const jg = (job.gender || 'Any').toLowerCase();
+    if (jg === 'any') return true;
+    return (workerGender || '').toLowerCase() === jg;
+  }
+
+  function findAutoMatchesForJob(job, seekers, mode) {
+    const available = seekers.filter(s => s.status === "Available");
+
+    if (mode === "skill_only") {
+      return available.filter(s => skillMatchesJob(s.skill, job));
+    }
+
+    if (mode === "age_sex_skill") {
+      return available.filter(s =>
+        ageMatchesJob(s.age, job) &&
+        genderMatchesJob(s.gender, job) &&
+        skillMatchesJob(s.skill, job)
+      );
+    }
+
+    // mode === "skill_age_sex"
+    return available
+      .filter(s => skillMatchesJob(s.skill, job))
+      .sort((a, b) => {
+        const scoreA = (ageMatchesJob(a.age, job) ? 1 : 0) + (genderMatchesJob(a.gender, job) ? 1 : 0);
+        const scoreB = (ageMatchesJob(b.age, job) ? 1 : 0) + (genderMatchesJob(b.gender, job) ? 1 : 0);
+        return scoreB - scoreA;
+      });
+  }
+
+  function buildSystematicSeriesMatches(db, mode) {
+    const openJobs = db.jobs.filter(j => j.state === "Open");
+    const usedWorkers = new Set();
+    const pairs = [];
+
+    openJobs.forEach(job => {
+      const candidates = findAutoMatchesForJob(job, db.seekers, mode).filter(w => !usedWorkers.has(w.code));
+      if (candidates.length > 0) {
+        const topWorker = candidates[0];
+        usedWorkers.add(topWorker.code);
+        pairs.push({ job, worker: topWorker });
+      }
+    });
+
+    return pairs;
+  }
+
+  function runAutoMatchForSelectedJob(highlightWorkerCode = "") {
+    const selEl = document.getElementById('auto_job_sel');
+    const box = document.getElementById('autoMatchResults');
+    if (!selEl || !box) return;
+
+    const jobCode = selEl.value;
+    const db = getDB();
+    const job = db.jobs.find(j => j.code === jobCode);
+    if (!job) {
+      box.innerHTML = `<p style="color:#fbbf24;font-size:13px">No open job selected.</p>`;
       return;
     }
 
+    const matches = findAutoMatchesForJob(job, db.seekers, activeMatchMode);
+    if (!matches.length) {
+      box.innerHTML = `
+        <div style="background:#191414;border:1px solid #5c2626;color:#fca5a5;padding:12px;border-radius:10px;font-size:13px">
+          No available workers matched <strong>${job.title}</strong> under this rule. Switch mode above to test another series filter.
+        </div>`;
+      return;
+    }
+
+    box.innerHTML = matches.map(w => `
+      <div class="dir-record-card" style="margin-top:10px;border-color:${w.code === highlightWorkerCode ? '#fbbf24' : '#1e4631'}">
+        <div class="dir-record-top" style="padding-right:0">
+          <span class="dir-badge-tag">AUTO MATCH</span>
+          <span class="dir-badge-tag">${w.code}</span>
+          <b style="display:block;margin-top:6px">${w.name} • ${w.skill}</b>
+        </div>
+        <div class="dir-record-meta">
+          Age: <strong>${w.age}</strong> • Sex: <strong>${w.gender}</strong> • Edu: <strong>${w.education}</strong> • 📞 <strong>${w.phone}</strong>
+        </div>
+        <button class="dir-btn-green" style="width:auto;padding:7px 14px;font-size:12px;margin-top:10px" type="button" onclick="confirmPair('${job.code}', '${w.code}')">✓ Confirm Match</button>
+      </div>
+    `).join('');
+  }
+
+  function confirmPair(jobCode, workerCode) {
     const db = getDB();
     const job = db.jobs.find(j => j.code === jobCode);
     const worker = db.seekers.find(s => s.code === workerCode);
-
     if (!job || !worker) return;
 
     job.state = "Filled";
@@ -1564,6 +1813,194 @@
     openDirSection('placements');
   }
 
+  function renderDirSection(sec) {
+    const db = getDB();
+    const titleEl = document.getElementById('dirSubTitle');
+    const contentEl = document.getElementById('dirSubContent');
+
+    if (sec === 'seekers') {
+      titleEl.innerText = `Job Seekers / Employees (${db.seekers.length})`;
+      contentEl.innerHTML = `
+        <input class="dir-search" placeholder="Search by name, skill, sub-county, or code..." onkeyup="filterDirCards(this.value)">
+        <div id="dirCardsList">
+          ${db.seekers.map((s, idx) => `
+            <div class="dir-record-card dir-filter-item">
+              <div class="dots" onclick="toggleMenu('menu-s-${idx}', event)" title="Actions">⋮</div>
+              <div class="menu" id="menu-s-${idx}" onclick="event.stopPropagation()">
+                <button type="button" onclick="togglePriv('priv-s-${idx}');toggleMenu('menu-s-${idx}')">🔒 Toggle NIN &amp; Guardian</button>
+                <button type="button" onclick="assignFromMenu('${s.code}')">🤝 Assign to Open Job</button>
+                <a href="tel:${s.phone}" onclick="toggleMenu('menu-s-${idx}')">📞 Call Employee (${s.phone})</a>
+                <button class="danger" type="button" onclick="deleteRecordFromMenu('seekers', ${idx})">🗑️ Delete Employee</button>
+              </div>
+              <div class="dir-record-top">
+                <span class="dir-badge-tag">${s.code}</span>
+                <span class="dir-badge-tag ${s.status !== 'Available' ? 'dir-badge-warn' : ''}">${s.status}</span>
+                <b style="display:block;margin-top:6px">${s.name} • ${s.skill}</b>
+              </div>
+              <div class="dir-record-meta">
+                📞 <strong>${s.phone}</strong> • ${s.gender}, ${s.age} yrs • ${s.marital}<br>
+                📍 ${s.subcounty} (${s.village}, ${s.years} yrs) • Edu: ${s.education} • Lang: ${s.language}
+              </div>
+              <div class="dir-priv-box" id="priv-s-${idx}">
+                <strong>🔒 CONFIDENTIAL VERIFICATION DATA</strong><br>
+                • <strong>NIN:</strong> ${s.nin}<br>
+                • <strong>LC1 Chairperson:</strong> ${s.chairName} (${s.chairPhone})<br>
+                • <strong>Parent/Guardian:</strong> ${s.guardianName} (${s.guardianPhone})
+              </div>
+            </div>
+          `).join('') || '<p style="color:#9ca3af">No registered job seekers yet.</p>'}
+        </div>`;
+    }
+
+    if (sec === 'employers') {
+      titleEl.innerText = `Employers Directory (${db.jobs.length})`;
+      contentEl.innerHTML = `
+        <input class="dir-search" placeholder="Search employers by code, phone, sub-county, or NIN..." onkeyup="filterDirCards(this.value)">
+        <div id="dirCardsList">
+          ${db.jobs.map((j, idx) => `
+            <div class="dir-record-card dir-filter-item">
+              <div class="dots" onclick="toggleMenu('menu-e-${idx}', event)" title="Actions">⋮</div>
+              <div class="menu" id="menu-e-${idx}" onclick="event.stopPropagation()">
+                <button type="button" onclick="togglePriv('priv-e-${idx}');toggleMenu('menu-e-${idx}')">🔒 Toggle Private NIN</button>
+                <button type="button" onclick="openDirSection('jobs')">🤝 Auto-Match Vacancy</button>
+                <a href="tel:${j.phone}" onclick="toggleMenu('menu-e-${idx}')">📞 Call Employer (${j.phone})</a>
+                <button class="danger" type="button" onclick="deleteRecordFromMenu('jobs', ${idx})">🗑️ Delete Employer</button>
+              </div>
+              <div class="dir-record-top">
+                <span class="dir-badge-tag">${j.code}</span>
+                <span class="dir-badge-tag ${j.state !== 'Open' ? 'dir-badge-warn' : ''}">${j.state}</span>
+                <b style="display:block;margin-top:6px">Employer for: ${j.title}</b>
+              </div>
+              <div class="dir-record-meta">
+                📞 Private Phone: <strong>${j.phone}</strong> • 📍 Sub-county: <strong>${j.subcounty}</strong><br>
+                💰 Offered Salary: ${j.salary} • Age: ${j.ageRange || 'Any'} • Gender: ${j.gender} • Edu: ${j.education}
+              </div>
+              <div class="dir-priv-box" id="priv-e-${idx}">
+                <strong>🔒 CONFIDENTIAL EMPLOYER ID</strong><br>
+                • <strong>Employer NIN:</strong> ${j.nin}
+              </div>
+            </div>
+          `).join('') || '<p style="color:#9ca3af">No employer records found.</p>'}
+        </div>`;
+    }
+
+    if (sec === 'jobs') {
+      const openJobs = db.jobs.filter(j => j.state === "Open");
+      const seriesPairs = buildSystematicSeriesMatches(db, activeMatchMode);
+      titleEl.innerText = `Jobs & Automatic Series Matching`;
+
+      contentEl.innerHTML = `
+        <div class="dir-match-box">
+          <h4 style="margin:0 0 6px;color:#10b981;font-size:14px">⚡ Automatic Series Matching Rule (Select 1 of 3 Options)</h4>
+          <div class="mode-pills">
+            <button type="button" class="mode-pill-btn ${activeMatchMode === 'age_sex_skill' ? 'active' : ''}" onclick="setMatchMode('age_sex_skill')">
+              1. Age + Sex + Skill
+            </button>
+            <button type="button" class="mode-pill-btn ${activeMatchMode === 'skill_age_sex' ? 'active' : ''}" onclick="setMatchMode('skill_age_sex')">
+              2. Skill + Age + Sex
+            </button>
+            <button type="button" class="mode-pill-btn ${activeMatchMode === 'skill_only' ? 'active' : ''}" onclick="setMatchMode('skill_only')">
+              3. Skill Only
+            </button>
+          </div>
+
+          <div class="sys-series-box">
+            <div style="font-size:12px;font-weight:700;color:#10b981;text-transform:uppercase;letter-spacing:0.6px">
+              Systematic Auto-Matches Across Series (${seriesPairs.length} Ready)
+            </div>
+            ${seriesPairs.length ? seriesPairs.map(pair => `
+              <div class="sys-pair-row">
+                <div>
+                  <strong>${pair.job.title}</strong> (${pair.job.code}) → <strong>${pair.worker.name}</strong> (${pair.worker.code}, ${pair.worker.age}y, ${pair.worker.gender})
+                </div>
+                <button class="dir-btn-green" style="width:auto;padding:6px 12px;font-size:12px" type="button" onclick="confirmPair('${pair.job.code}', '${pair.worker.code}')">✓ Confirm Match</button>
+              </div>
+            `).join('') : `<p style="font-size:12px;color:#9ca3af;margin:8px 0 0">No automatic series pairs found for the current mode.</p>`}
+          </div>
+
+          <label style="color:#cbd5e1;margin-top:14px">Inspect Matches for a Specific Open Job</label>
+          <select id="auto_job_sel" onchange="runAutoMatchForSelectedJob()">
+            ${openJobs.length
+              ? openJobs.map(j => `<option value="${j.code}">${j.code} — ${j.title} (Age: ${j.ageRange || 'Any'} • Sex: ${j.gender} • ${j.salary})</option>`).join('')
+              : `<option value="">No open jobs available</option>`}
+          </select>
+          <div id="autoMatchResults"></div>
+        </div>
+
+        <input class="dir-search" placeholder="Filter job vacancies..." onkeyup="filterDirCards(this.value)">
+        <div id="dirCardsList">
+          ${db.jobs.map((j, idx) => `
+            <div class="dir-record-card dir-filter-item">
+              <div class="dots" onclick="toggleMenu('menu-j-${idx}', event)" title="Actions">⋮</div>
+              <div class="menu" id="menu-j-${idx}" onclick="event.stopPropagation()">
+                <button type="button" onclick="toggleJobState(${idx});toggleMenu('menu-j-${idx}')">🔄 Toggle Open / Filled</button>
+                <button type="button" onclick="openDirSection('jobs')">🤝 Auto-Match Candidates</button>
+                <a href="tel:${j.phone}" onclick="toggleMenu('menu-j-${idx}')">📞 Call Employer (${j.phone})</a>
+                <button class="danger" type="button" onclick="deleteRecordFromMenu('jobs', ${idx})">🗑️ Delete Job</button>
+              </div>
+              <div class="dir-record-top">
+                <span class="dir-badge-tag">${j.code}</span>
+                <span class="dir-badge-tag ${j.state !== 'Open' ? 'dir-badge-warn' : ''}">${j.state}</span>
+                <b style="display:block;margin-top:6px">${j.title} — ${j.salary}</b>
+              </div>
+              <div class="dir-record-meta">
+                📍 ${j.subcounty} • 📞 ${j.phone} • Age: ${j.ageRange || 'Any'} • Sex: ${j.gender}<br>
+                ${j.desc}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+
+      if (openJobs.length) {
+        setTimeout(() => runAutoMatchForSelectedJob(), 20);
+      }
+    }
+
+    if (sec === 'placements') {
+      titleEl.innerText = `Successful Placements (${db.placements.length})`;
+      contentEl.innerHTML = `
+        <div id="dirCardsList">
+          ${db.placements.map((p, idx) => `
+            <div class="dir-record-card">
+              <div class="dots" onclick="toggleMenu('menu-p-${idx}', event)" title="Actions">⋮</div>
+              <div class="menu" id="menu-p-${idx}" onclick="event.stopPropagation()">
+                <button type="button" onclick="toggleFeeStatus(${idx}, 'empPaid');toggleMenu('menu-p-${idx}')">💰 Toggle Employer 30% Paid</button>
+                <button type="button" onclick="toggleFeeStatus(${idx}, 'wkrPaid');toggleMenu('menu-p-${idx}')">💰 Toggle Worker 10% Paid</button>
+                <a href="tel:${p.workerPhone}" onclick="toggleMenu('menu-p-${idx}')">📞 Call Worker (${p.workerPhone})</a>
+                <button class="danger" type="button" onclick="undoPlacement(${idx})">🗑️ Cancel Placement</button>
+              </div>
+              <div class="dir-record-top">
+                <span class="dir-badge-tag">MATCHED</span>
+                <span class="dir-badge-tag">${p.date}</span>
+                <b style="display:block;margin-top:6px">${p.jobTitle} (${p.jobCode})</b>
+              </div>
+              <div class="dir-record-meta">
+                👤 <strong>Worker:</strong> ${p.workerName} (${p.workerCode}) • 📞 ${p.workerPhone}<br>
+                🏢 <strong>Employer Phone:</strong> ${p.employerPhone} • 📍 ${p.subcounty}<br>
+                💵 <strong>Commission Tracking:</strong>
+                <span style="color:${p.empPaid ? '#10b981' : '#fbbf24'}">Employer 30%: ${p.empPaid ? 'PAID ✅' : 'PENDING ⏳'}</span> |
+                <span style="color:${p.wkrPaid ? '#10b981' : '#fbbf24'}">Worker 10%: ${p.wkrPaid ? 'PAID ✅' : 'PENDING ⏳'}</span>
+              </div>
+            </div>
+          `).join('') || '<p style="color:#9ca3af">No placements recorded yet. Go to "Jobs & Automatic Series Matching" to pair candidates.</p>'}
+        </div>`;
+    }
+  }
+
+  function filterDirCards(q) {
+    q = q.toLowerCase();
+    document.querySelectorAll('.dir-filter-item').forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+    });
+  }
+
+  function toggleJobState(idx) {
+    const db = getDB();
+    db.jobs[idx].state = (db.jobs[idx].state === "Open") ? "Filled" : "Open";
+    saveDB(db);
+    renderDirSection('jobs');
+  }
+
   function toggleFeeStatus(idx, field) {
     const db = getDB();
     db.placements[idx][field] = !db.placements[idx][field];
@@ -1582,21 +2019,6 @@
     db.placements.splice(idx, 1);
     saveDB(db);
     renderDirSection('placements');
-  }
-
-  function toggleJobState(idx) {
-    const db = getDB();
-    db.jobs[idx].state = (db.jobs[idx].state === "Open") ? "Filled" : "Open";
-    saveDB(db);
-    renderDirSection('jobs');
-  }
-
-  function deleteRecord(collection, idx) {
-    if (!confirm("Permanently delete this record?")) return;
-    const db = getDB();
-    db[collection].splice(idx, 1);
-    saveDB(db);
-    renderDirSection(currentDirSection);
   }
 
   // Close dropdown menus when clicking outside
