@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JPS - JOURNEY PROBLEM SUPPORT</title>
+<title>JPS EMPLOYMENT AGENCY</title>
 <meta name="theme-color" content="#0b5e2e">
 <style>
   :root {
@@ -757,7 +757,7 @@
 
 <div class="container">
   <header class="main-header">
-    <div class="brand-logo-wrap" aria-label="Journey Problem Support Kisiita Town Council JPS Logo">
+    <div class="brand-logo-wrap" aria-label="JPS EMPLOYMENT AGENCY JPS,<Logo">
       <svg class="brand-logo-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <clipPath id="innerSceneClip">
@@ -883,7 +883,7 @@
       </svg>
       <img id="customLogoImg" class="brand-logo-img" alt="Journey Problem Support Logo">
     </div>
-    <h1>JPS — JOURNEY PROBLEM SUPPORT</h1>
+    <h1>JPS — JPS EMPLOYMENT AGENCY</h1>
     <p class="header-sub">Verified Support &amp; Placement Agency • 100% Free Registration</p>
     <span class="badge">🔒 STRICT PRIVACY • NIN &amp; CONTACTS VISIBLE ONLY TO DIRECTOR</span>
     <div class="commission-note">
@@ -892,15 +892,15 @@
   </header>
 
   <nav class="tabs">
-    <button onclick="showTab('seeker',this)" class="active" type="button">👤 Job Seekers</button>
+    <button onclick="showTab('seeker',this)" class="active" type="button">👤 JOB SEEKER'S FORM </button>
     <button onclick="showTab('posts',this)" type="button">📋 Post &amp; View Jobs</button>
-    <button onclick="showTab('checkmatch',this)" type="button">🔍 Check Match</button>
+    <button onclick="showTab('checkmatch',this)" type="button">🔍 CHECK MY MATCH</button>
     <button onclick="showTab('director',this)" class="director-tab" type="button">🔐 Director</button>
   </nav>
 
   <!-- TAB 1: JOB SEEKER REGISTRATION -->
   <section id="seeker" class="card">
-    <h3>Job Seeker Registration</h3>
+    <h3> JOB SEEKER REGISTRATION </h3>
     <p class="section-desc">Confidential registration. Your name, phone, NIN, and location stay private to the Director.</p>
 
     <div class="form-grid">
@@ -1034,11 +1034,11 @@
 
     <div class="form-grid">
       <div class="form-group">
-        <label>Are You Also Hiring?</label>
+        <label> ARE YOU ALSOEMPLOYER?</label>
         <select id="s_is_emp"><option value="No">No — Job Seeker Only</option><option value="Yes">Yes — I also need a Worker</option></select>
       </div>
       <div class="form-group">
-        <label>Worker Needed (If Hiring)</label>
+        <label>WORKER NEEDED(IF YOU ARE AN EMPLOYER)</label>
         <select id="s_need">
           <option value="">None / Not Applicable</option>
           <option>Maid</option><option>Shamba Boy</option><option>Shop Attendant</option>
@@ -1204,7 +1204,7 @@
           </div>
           <div class="dir-brand-text">
             <h2>JPS COMMAND</h2>
-            <p>JOURNEY PROBLEM SUPPORT • DIRECTOR SUITE</p>
+            <p>JPS EMPLOYMENT AGENCY • DIRECTOR SUITE</p>
           </div>
         </div>
         <div class="dir-header-actions">
@@ -1231,7 +1231,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             </div>
             <div class="dir-stat-num" id="statWorkers">0</div>
-            <div class="dir-stat-label">Registered Workers</div>
+            <div class="dir-stat-label">REGISTERED WORKER </div>
           </div>
 
           <div class="dir-stat-card" onclick="openDirSection('employers')">
@@ -1239,7 +1239,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M8 10h.01"></path><path d="M16 10h.01"></path></svg>
             </div>
             <div class="dir-stat-num" id="statEmployers">0</div>
-            <div class="dir-stat-label">Active Employers</div>
+            <div class="dir-stat-label">ACTIVE EMPLOYERS </div>
           </div>
 
           <div class="dir-stat-card" onclick="openDirSection('jobs')">
@@ -1338,7 +1338,7 @@
   </section>
 
   <footer class="copyright">
-    © JPS — JOB PROBLEM SOLUTION • Kisiita Town Council, Kakumiro District, Uganda
+    © JPS — JPS EMPLOYMENT AGENCY • Kisiita Town Council, Kakumiro District, Uganda
   </footer>
 </div>
 
@@ -1444,7 +1444,7 @@
       ],
       jobs: [
         {
-          id: "JPS/J/001",
+          id: "JPS/E/001",
           emp_name: "Okello David",
           title: "Experienced House Maid",
           salary: "250,000 UGX",
@@ -1616,20 +1616,20 @@
     const code = nextCode("JPS/J", data.jobs);
     const job = {
       id: code,
-      emp_name: document.getElementById("j_emp_name").value.trim(),
-      title: document.getElementById("j_title").value.trim(),
-      salary: document.getElementById("j_salary").value.trim(),
-      desc: document.getElementById("j_desc").value.trim(),
-      gender: document.getElementById("j_gender").value,
-      age_range: (document.getElementById("j_age_range").value || "Any").trim(),
-      religion: document.getElementById("j_religion").value,
-      status_pref: document.getElementById("j_status").value,
-      language: document.getElementById("j_language").value,
-      education: document.getElementById("j_education").value,
-      subcounty: document.getElementById("j_subcounty").value.trim(),
-      village: document.getElementById("j_village").value.trim(),
-      phone: document.getElementById("j_phone").value.trim(),
-      nin: document.getElementById("j_nin").value.trim(),
+      emp_name: document.getElementById("E_emp_name").value.trim(),
+      title: document.getElementById("E_title").value.trim(),
+      salary: document.getElementById("E_salary").value.trim(),
+      desc: document.getElementById("E_desc").value.trim(),
+      gender: document.getElementById("E_gender").value,
+      age_range: (document.getElementById("_age_range").value || "Any").trim(),
+      religion: document.getElementById("E_religion").value,
+      status_pref: document.getElementById("E_status").value,
+      language: document.getElementById("E_language").value,
+      education: document.getElementById("E_education").value,
+      subcounty: document.getElementById("E_subcounty").value.trim(),
+      village: document.getElementById("E_village").value.trim(),
+      phone: document.getElementById("E_phone").value.trim(),
+      nin: document.getElementById("E_nin").value.trim(),
       status: "Open",
       createdAt: nowStamp()
     };
@@ -1637,15 +1637,15 @@
     data.jobs.push(job);
     saveData(data);
 
-    document.getElementById("j_msg").innerHTML = `
+    document.getElementById("E_msg").innerHTML = `
       <div class="congrats">
         ✅ Vacancy Published! Your Job Reference Code is <strong>${code}</strong>.<br>
         Employer contact, NIN, and location remain private to the Director.
       </div>
     `;
 
-    fields.concat(["j_age_range"]).forEach(f => { document.getElementById(f).value = ""; });
-    document.getElementById("j_terms").checked = false;
+    fields.concat(["E_age_range"]).forEach(f => { document.getElementById(f).value = ""; });
+    document.getElementById("E_terms").checked = false;
     renderPublicJobs();
     refreshDirectorStats();
   }
@@ -1683,7 +1683,7 @@
     const code = (document.getElementById("check_code").value || "").trim().toUpperCase();
     const res = document.getElementById("checkResult");
     if (!code) {
-      res.innerHTML = `<div class="pay">Please enter a JPS code such as <strong>JPS/W/001</strong> or <strong>JPS/J/001</strong>.</div>`;
+      res.innerHTML = `<div class="pay">Please enter a JPS code such as <strong>JPS/W/001</strong> or <strong>JPS/E/001</strong>.</div>`;
       return;
     }
 
